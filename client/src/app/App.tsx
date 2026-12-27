@@ -13,7 +13,7 @@ function Page() {
   const { state, at, error } = useStore();
   const hash = useHash();
   if (state?.game) return <GameScreen key={state.room.code} state={{ ...state, game: state.game }} at={at} />;
-  if (hash === '#rules') return <RulesPage target={state?.room.settings.target} />;
+  if (hash === '#rules') return <RulesPage target={state?.room.settings.target} players={state?.room.seats.length} />;
   if (state) return <Lobby state={state} />;
   const code = roomFromUrl();
   // A seat is waiting for us: say nothing until the server has sat us down or refused.

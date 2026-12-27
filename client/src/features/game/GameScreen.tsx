@@ -5,6 +5,7 @@ import { speedOf, usePrefs } from '../../shared/prefs';
 import { sfx } from '../../shared/sound';
 import type { GameJ, StateMsg } from '../../shared/types';
 import { useLayout } from '../../shared/useLayout';
+import { Deck } from '../rules/Deck';
 import { ActionSheet } from './actions/ActionSheet';
 import type { Send } from './actions/Sheet';
 import { momentAt } from './beats';
@@ -22,12 +23,13 @@ import { TableSlot } from './TableSlot';
 import { Tabs, type Tab } from './Tabs';
 import { TopBar } from './TopBar';
 import { usePlayback } from './usePlayback';
+import { useSeenCards } from './useSeenCards';
 import { useHeight } from './useHeight';
 import { useSounds } from './useSounds';
 import './game.css';
 
 type DockTab = 'table' | 'mine' | 'players' | 'chat' | 'log';
-type SideTab = 'chat' | 'log' | 'notes';
+type SideTab = 'chat' | 'log' | 'notes' | 'deck';
 
 /** An answer that got lost on the way may be given again after this. */
 const RETRY_MS = 3000;
@@ -84,6 +86,9 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
   );
   const log = <Log game={game} names={names} seq={play.seq} />;
   const notes = <Notes game={play.shown} names={names} />;
+  // Counted from what the table has shown, or the list would tell the news before it is played.
+  const seen = useSeenCards(room.code, play.shown, names);
+  const deck = <section className="deck-panel" aria-label={t('deck.title')}><h2>{t('deck.title')}</h2><Deck players={names.length} seen={seen} /></section>;
   const talk = <Chat chat={chat} names={names} you={you} />;
 
   // ---- wide screens: a side panel that can be folded away
@@ -95,6 +100,9 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
     // A new question comes to the front, unless a message is being written: then only a dot tells.
     if (promptKind && !(document.activeElement instanceof HTMLInputElement)) setDock('table');
   }, [promptKind]);
+  const dockBody = useRef<HTMLDivElement>(null);
+  // How far one tab was scrolled says nothing about the next.
+  useEffect(() => { if (dockBody.current) dockBody.current.scrollTop = 0; }, [dock, promptKind]);
   const unread = useUnread(chat, you, layout === 'desk' ? side === 'chat' : dock === 'chat');
 
   const sheetBox = useRef<HTMLDivElement>(null), sheetHeight = useHeight(sheetBox, layout);
@@ -106,6 +114,7 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
     { id: 'chat', icon: 'chat', label: t('p.chat'), badge: unread },
     { id: 'log', icon: 'log', label: t('p.log') },
     { id: 'notes', icon: 'eye', label: t('p.notes'), badge: side !== 'notes' && play.shown.known.length },
+    { id: 'deck', icon: 'cards', label: t('deck.title') },
   ];
   const dockTabs: Tab<DockTab>[] = [
     { id: 'table', icon: 'table', label: t('p.table'), badge: dock !== 'table' && !!promptKind && (asking || dawn) },
@@ -114,7 +123,7 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
     { id: 'chat', icon: 'chat', label: t('p.chat'), badge: unread },
     { id: 'log', icon: 'log', label: t('p.log') },
   ];
-  const topbar = <TopBar round={momentAt(game, play.seq).round} target={game.target} over={game.phase === 'over'} />;
+  const topbar = <TopBar round={momentAt(game, play.seq).round} target={game.target} players={names.length} over={game.phase === 'over'} />;
 
   return (
     <main className={`game ${layout}${layout === 'desk' && side ? ' talking' : ''}`}>
@@ -130,15 +139,15 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
           <div className="left"><div className="panel">{topbar}</div><div className="panel scroll">{players}</div><div className="panel">{mine}</div></div>
           <div className="centre" ref={sheetBox}>{prompt}</div>
           <div className={`right${side ? ' open' : ''}`}>
-            {side && <div className="panel side-body">{side === 'chat' ? talk : side === 'log' ? log : notes}</div>}
+            {side && <div className="panel side-body">{side === 'chat' ? talk : side === 'log' ? log : side === 'notes' ? notes : deck}</div>}
             <div className="panel"><Tabs tabs={sideTabs} active={side} onPick={(id) => setSide(side === id ? null : id)} /></div>
           </div>
         </>
       ) : (
         <div className="dock">
-          <div className="dock-body">
+          <div className="dock-body" ref={dockBody}>
             {dock === 'table' && <>{prompt}{!asking && !dawn && <>{mine}{log}</>}</>}
-            {dock === 'mine' && <>{mine}{notes}</>}
+            {dock === 'mine' && <>{mine}{notes}{deck}</>}
             {dock === 'players' && players}
             {dock === 'chat' && talk}
             {dock === 'log' && log}

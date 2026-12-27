@@ -20,7 +20,7 @@ public final class GameView {
         m.put("you", seat);
         m.put("target", g.s.target);
         List<Object> players = new ArrayList<>();
-        for (Player p : g.players) players.add(player(p, over));
+        for (Player p : g.players) players.add(player(p, over || g.s.openPoints));
         m.put("players", players);
 
         Map<String, Object> mine = new LinkedHashMap<>();
@@ -45,7 +45,7 @@ public final class GameView {
         return m;
     }
 
-    private static Map<String, Object> player(Player p, boolean over) {
+    private static Map<String, Object> player(Player p, boolean points) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("seat", p.seat);
         m.put("alive", p.alive);
@@ -61,7 +61,7 @@ public final class GameView {
         m.put("played", played);
         m.put("open", p.open);
         m.put("house", p.open ? p.house.toJson() : null);
-        if (over) m.put("total", p.total());
+        if (points) m.put("total", p.total());
         return m;
     }
 

@@ -6,6 +6,7 @@ import type { GameJ, HouseId, ResultJ } from '../../shared/types';
 import { listOf } from '../../shared/words';
 import { Sheet, type Send } from './actions/Sheet';
 import type { Deadline } from './Countdown';
+import { pointsOf, pointsText } from './points';
 
 interface Props { game: GameJ; names: string[]; deadline: Deadline | null; host: boolean; send: Send }
 
@@ -14,8 +15,8 @@ function whyText(r: ResultJ, who: (seat: number) => string): string {
   return t(r.why === 'rank' && r.compare.length > 1 ? 'dawn.why.rank.next' : `dawn.why.${r.why}`);
 }
 
-/** One house: its members by rank, the dead crossed out, a pebble beside everyone who gained one. */
-function HouseColumn({ house, result, names, you }: { house: HouseId; result: ResultJ; names: string[]; you: number }) {
+/** One house: its members by rank, the dead crossed out, a pebble beside everyone who gained one, and where each stands now. */
+function HouseColumn({ house, result, names, game }: { house: HouseId; result: ResultJ; names: string[]; game: GameJ }) {
   const members = result.houses.filter((h) => h.house === house).sort((a, b) => a.rank - b.rank);
   if (!members.length) return null;
   const last = result.compare[result.compare.length - 1];
@@ -30,8 +31,9 @@ function HouseColumn({ house, result, names, you }: { house: HouseId; result: Re
           return (
             <li key={m.seat} className={`${m.alive ? 'alive' : 'dead'}${deciding === m.rank && m.alive ? ' deciding' : ''}`}>
               {house !== 'stray' && <span className="dawn-rank">{m.rank}</span>}
-              <span className="dawn-name"><b>{m.seat === you ? t('You') : names[m.seat]}</b>{!m.alive && <small className="dawn-dead">{t('p.dead')}</small>}{award?.why === 'stray' && <small>{t('dawn.stray')}</small>}</span>
+              <span className="dawn-name"><b>{m.seat === game.you ? t('You') : names[m.seat]}</b>{!m.alive && <small className="dawn-dead">{t('p.dead')}</small>}{award?.why === 'stray' && <small>{t('dawn.stray')}</small>}</span>
               {award && <PebbleFace value={award.value} />}
+              <span className="dawn-points">{pointsText(pointsOf(game.players[m.seat], game))}</span>
             </li>
           );
         })}
@@ -57,7 +59,7 @@ export function Dawn({ game, names, deadline, host, send }: Props) {
           : <p className="dim" role="status">{t('dawn.waiting', { list: listOf(game.waiting.map(who)) })}</p>}</>}
     >
       {over && <Totals game={game} names={names} />}
-      <div className="dawn-houses">{(['moth', 'viper', 'stray'] as const).map((h) => <HouseColumn key={h} house={h} result={r} names={names} you={game.you} />)}</div>
+      <div className="dawn-houses">{(['moth', 'viper', 'stray'] as const).map((h) => <HouseColumn key={h} house={h} result={r} names={names} game={game} />)}</div>
       {!r.awards.length && <p>{t('dawn.noawards')}</p>}
     </Sheet>
   );

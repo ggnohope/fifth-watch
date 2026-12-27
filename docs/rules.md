@@ -6,8 +6,8 @@ Where the published text is silent, the line is marked **ours**: a choice made h
 ## Table
 
 - 4 to 11 players. Houses Moth and Viper get the same number of scrolls, ranks 1, 2, 3 ... (1 is best). An odd table adds the Stray.
-- 33 ninja cards: Lookout, Diviner, Masker, Sleepwalker and Shade, each numbered 1 to 6, and three special cards: Mirror, Martyr, Mastermind.
-- Honor pebbles are worth 2, 3 or 4. Mix in the bag: 2, 2, 3, 3, 4, repeated (**ours**; the bag refills when empty). You see your own pebbles, others only how many you hold.
+- 33 ninja cards, no two alike: Lookout, Diviner, Masker, Sleepwalker and Shade, each numbered 1 to 6, and three special cards: Mirror, Martyr, Mastermind.
+- Honor pebbles are worth 2, 3 or 4. Mix in the bag: 2, 2, 3, 3, 4, repeated (**ours**; the bag refills when empty). The bag holds seven such mixes, 35 pebbles. You see your own pebbles, others see how many you hold and, unless the host hides it, your points (**ours**: the board game hides them).
 
 | Here | Original | Watch |
 | --- | --- | --- |
@@ -17,6 +17,10 @@ Where the published text is silent, the line is marked **ours**: a choice made h
 | Sleepwalker | Blind Assassin | 4 |
 | Shade | Shinobi | 5 |
 | Mirror / Martyr / Mastermind | Mirror Monk / Martyr / Mastermind | answers / answers / dawn |
+
+## What is dealt
+
+With n players 3n of the 33 cards are dealt each round, so any one card is dealt with a chance of n / 11, and of the six of a kind 6n / 11 on average: 2.2 with four players, all of them with eleven. Of the dealt cards 2n stay in hands and n go to the middle.
 
 ## A round
 

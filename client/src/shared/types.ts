@@ -16,7 +16,7 @@ export interface Pebble { id: number; value: 2 | 3 | 4 }
 export interface PlayerJ {
   seat: number;
   alive: boolean;
-  /** How many pebbles; their values are secret until the game is over. */
+  /** How many pebbles; what each is worth is secret until the game is over. */
   pebbles: number;
   /** Unplayed ninja cards in hand. */
   hand: number;
@@ -25,7 +25,7 @@ export interface PlayerJ {
   /** Whether the scroll lies open for all, and then what it shows. */
   open: boolean;
   house: House | null;
-  /** Points, only when the game is over. */
+  /** Points; missing while the host keeps them hidden (SettingsJ.openPoints), until the game is over. */
   total?: number;
 }
 
@@ -114,7 +114,8 @@ export interface GameJ {
 
 export type BotLevel = 'easy' | 'normal';
 export interface SeatJ { name: string; online: boolean; out: boolean; bot?: BotLevel }
-export interface SettingsJ { target: number; timer: number }
+/** openPoints: everybody sees everybody's points, not only the number of pebbles. */
+export interface SettingsJ { target: number; timer: number; openPoints: boolean }
 export interface ChatJ { id: number; seat: number; text?: string; say?: string; about?: number; dead?: boolean }
 
 export interface StateMsg {

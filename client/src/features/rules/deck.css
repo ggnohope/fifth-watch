@@ -1,0 +1,31 @@
+.deck { container-type: inline-size; }
+.deck > p { margin: 0 0 14px; max-width: 76ch; }
+.deck > ul + p { margin: 14px 0 0; }
+.deck ul { list-style: none; margin: 0; padding: 0; }
+.deck-kinds { display: grid; gap: 8px; }
+@container (min-width: 500px) { .deck-kinds { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 760px) { .deck-kinds { grid-template-columns: repeat(3, 1fr); } }
+.deck-kinds > li { padding: 10px 12px 9px; border-radius: 11px; background: #ffffff12; }
+.deck-kinds > li > p { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; line-height: 1.3; }
+.deck-kinds > li > p span { margin-left: auto; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.deck-kinds b { font-weight: 600; }
+.deck-cards { display: flex; flex-wrap: wrap; gap: 4px; }
+.deck-cards li { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 5px; border-radius: 6px; background: #ffffff1c; color: var(--snow); font: 400 20px / 1 var(--show); }
+.deck-cards .special { padding: 0 7px 0 5px; font: 600 13px / 1 var(--body); }
+.deck-cards .special span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* Paper: it lies open or is yours. Dashed, as everywhere: only you know it. Struck out: it went by. */
+.deck .is-open { background: #a9adb5; color: var(--ink); }
+.deck .is-mine { background: var(--snow); color: var(--ink); }
+.deck .is-held { background: none; outline: 1.5px dashed var(--lamp); outline-offset: -2px; color: var(--lamp); }
+.deck .is-passed { background: none; box-shadow: inset 0 0 0 1.5px #ffffff59; color: var(--moon); }
+.deck-legend { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 0 0 10px !important; font-size: 13px; color: var(--moon); }
+.deck-legend li { display: flex; align-items: center; gap: 7px; }
+.deck-legend i { width: 16px; height: 16px; border-radius: 4px; }
+.deck-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px 26px; margin-top: 14px; }
+.deck-more p { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; line-height: 1.4; color: var(--moon); }
+.deck-houses { flex: none; display: flex; gap: 4px; }
+.deck-houses .glyph:nth-child(1) { color: var(--moth-lit); } .deck-houses .glyph:nth-child(2) { color: var(--viper-lit); } .deck-houses .glyph:nth-child(3) { color: var(--stray-lit); }
+.deck-bag { flex: none; display: flex; gap: 9px; color: var(--snow); }
+.deck-bag span { display: flex; align-items: center; gap: 3px; }
+.deck-bag .pebble-face { width: 26px; }
+.deck-bag i { font-style: normal; font-weight: 600; font-size: 14px; }

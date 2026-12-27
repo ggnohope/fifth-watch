@@ -14,6 +14,7 @@ final class Rig {
     Rig(int target, long seed, String... houses) {
         Settings s = new Settings();
         s.target = target;
+        s.openPoints = false; // the strictest case for everything that must stay hidden
         g = new Game(s, houses.length, seed);
         while (g.phase.equals("draft")) {
             Game.Task t = g.pending.get(0);

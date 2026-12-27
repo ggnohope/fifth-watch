@@ -62,7 +62,7 @@ class RoomTest {
             assertEquals("host_only", b.error(), what);
         }
         t.send(a, "t", "settings", "settings", Map.of("target", 15, "timer", 20));
-        assertEquals(Map.of("target", 15, "timer", 20), b.room().get("settings"));
+        assertEquals(Map.of("target", 15, "timer", 20, "openPoints", true), b.room().get("settings"));
     }
 
     @Test

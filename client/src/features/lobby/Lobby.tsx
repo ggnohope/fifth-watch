@@ -5,6 +5,7 @@ import { Icon } from '../../shared/Icon';
 import { leaveRoom, startGame } from '../../shared/net';
 import { PrefsDialog } from '../../shared/PrefsDialog';
 import type { StateMsg } from '../../shared/types';
+import { Deck } from '../rules/Deck';
 import court from './img/court.webp';
 import { GameSettings } from './GameSettings';
 import { Seats } from './Seats';
@@ -73,6 +74,10 @@ export default function Lobby({ state }: { state: StateMsg }) {
       <section className="panel lobby-how">
         <h2>{t('lobby.how')}</h2>
         <ol>{STEPS.map((picture, k) => <li key={k}><span className="lobby-how-picture">{picture}</span><span><b>{t(`lobby.how.${k + 1}`)}</b>{t(`lobby.how.${k + 1}.d`)}</span></li>)}</ol>
+      </section>
+      <section className="panel lobby-deck">
+        <h2>{t('deck.title')}</h2>
+        <Deck players={Math.max(MIN, room.seats.length)} houses={false} />
       </section>
       {prefs && <PrefsDialog onClose={() => setPrefs(false)} />}
     </main>

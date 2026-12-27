@@ -76,6 +76,8 @@ function Recap({ play, game, names }: { play: Playback; game: GameJ; names: stri
     const fresh = game.log.filter((e) => e.seq > seen.current && e.seq <= play.seq && !PLAIN.has(e.e));
     seen.current = play.seq;
     if (fresh.length) setLines(fresh.slice(-4).map((e) => eventText(e, names, game.you).text));
+    // The night is over, or a new round begins: what happened in it is in the log.
+    else if (game.phase !== 'night') setLines([]);
   }, [play.seq]);
   return lines.length ? <ul className="recap" aria-live="polite">{lines.map((l, k) => <li key={k}>{l}</li>)}</ul> : null;
 }

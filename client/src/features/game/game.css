@@ -80,6 +80,7 @@
 .dawn-house .dead .dawn-rank, .dawn-house .dead b { color: var(--ash); text-decoration: line-through; }
 .dawn-house .deciding .dawn-rank { width: 30px; height: 30px; margin: 0 -2px; display: grid; place-items: center; border-radius: 50%; background: var(--red); }
 .dawn-house .pebble-face { flex: none; width: 26px; }
+.dawn-points { flex: none; min-width: 52px; text-align: right; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .dawn-mine { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; line-height: 1.35; }
 .dawn-mine .pebble-face { flex: none; width: 40px; }
 .totals { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0 0 10px; padding: 0; list-style: none; }
@@ -112,8 +113,16 @@
 .away .player-name { opacity: .7; }
 .mini { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px 1px 4px; border-radius: 4px; background: #fbfaf6; color: var(--ink); font: 400 16px / 1.25 var(--show); }
 .mini.acted { background: #a9adb5; }
-.player-pebbles { flex: none; display: inline-flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 600; }
-.player-pebbles .pebble-face { width: 15px; }
+.player-points { flex: none; display: grid; justify-items: end; line-height: 1.2; white-space: nowrap; }
+.player-points b { font-weight: 600; font-size: 15px; }
+.player-points small { font-size: 12px; color: var(--moon); }
+.turn .player-points small { color: #fff; }
+.player-way { position: relative; display: block; height: 3px; margin: 0 10px 5px; border-radius: 2px; background: #ffffff1f; overflow: hidden; }
+.player-way i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--moon); }
+.player-way i:first-child { opacity: .4; }
+/* One more pebble may win the game: everybody should see that coming. */
+.player-way.close i { background: #ff5a3a; }
+.turn .player-way i { background: #fff; }
 .players .house-tag { font-size: 13px; padding: 0 7px 0 4px; margin: 0 5px 0 2px; }
 .guess { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 9px; background: none; font: 400 20px / 1 var(--show); color: #ffffff8c; }
 .guesses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 2px 6px 8px; }
@@ -226,6 +235,16 @@
 /* The corner over the side panel is the one place no prompt ever covers. */
 .desk .chat-peek { inset: 14px 14px auto auto; translate: none; max-width: 300px; z-index: 7; }
 
+.deck-panel { padding: 14px 16px 16px; }
+.deck-panel h2 { margin: 0 0 8px; font: 400 26px / 1.15 var(--show); }
+.deck-panel .deck > p, .deck-panel .deck-more p { font-size: 14px; line-height: 1.45; }
+/* Six kinds have to fit beside the table without scrolling. */
+.deck-panel .deck-kinds { gap: 0; }
+.deck-panel .deck-kinds > li { padding: 7px 0 8px; border-radius: 0; background: none; }
+.deck-panel .deck-kinds > li + li { box-shadow: 0 -1px 0 #ffffff14; }
+.deck-panel .deck-kinds > li > p { margin-bottom: 5px; font-size: 15px; }
+.deck-panel .deck-cards li:not(.special) { flex: 1; }
+
 /* ---------------------------------------------------------------- phones: the dock */
 .dock { display: flex; flex-direction: column; background: #101218; }
 .dock-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
@@ -239,6 +258,12 @@
 .dock .phrase-list button { min-height: 44px; }
 .dock .player { min-height: 46px; }
 .dock .dawn-name small { display: block; }
+/* Narrow columns: the points go under the name. */
+.dock .dawn-house li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 6px; padding: 3px 0; }
+.dock .dawn-house .dawn-rank { grid-area: 1 / 1 / 3 / 2; margin: 0; justify-self: center; }
+.dock .dawn-house .dawn-name { grid-area: 1 / 2; }
+.dock .dawn-house .pebble-face { grid-area: 1 / 3 / 3 / 4; }
+.dock .dawn-house .dawn-points { grid-area: 2 / 2; text-align: left; font-weight: 400; font-size: 13px; color: var(--moon); }
 /* A line through the name says it; the word stays for those who listen. */
 .dock .dawn-name .dawn-dead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .dock .guess { width: 44px; height: 44px; }
