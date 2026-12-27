@@ -123,9 +123,6 @@ class DawnTest {
                 assertEquals(a.get("seat").equals(viewer) ? r.p(viewer).total() : null, a.get("value"));
             }
         assertFalse(r.player(0, 2).containsKey("total"));
-        // Played with open points everybody sees the sum, still not what each pebble is worth.
-        r.g.s.openPoints = true;
-        for (int i = 0; i < 7; i++) assertEquals(r.p(i).total(), r.player(0, i).get("total"));
         assertEquals(List.of(0, 1, 2, 3, 4, 5, 6), r.view(0).get("waiting"));
         for (int i = 0; i < 6; i++) r.act(i, "ready");
         assertEquals(List.of(6), r.view(0).get("waiting"));
@@ -198,8 +195,6 @@ class DawnTest {
         assertEquals(0, Settings.fromJson(Map.of("timer", 0)).timer);
         assertEquals(20, Settings.fromJson(Map.of("timer", 1)).timer);
         assertEquals(90, Settings.fromJson(Map.of("timer", 5000)).timer);
-        assertFalse(Settings.fromJson(Map.of("openPoints", "yes")).openPoints);
-        assertTrue(Settings.fromJson(Map.of("openPoints", true)).openPoints);
-        assertEquals(Map.of("target", 12, "timer", 30, "openPoints", false), Settings.fromJson(Map.of("target", 12, "timer", 31)).toJson());
+        assertEquals(Map.of("target", 12, "timer", 30), Settings.fromJson(Map.of("target", 12, "timer", 31)).toJson());
     }
 }

@@ -22,7 +22,6 @@ The server owns all rules and sends every player only what that player may know.
 public final class Settings {            // Settings.fromJson(Map), toJson(); out-of-range values are clamped
   public int target = 10;                // 4..30 points to win
   public int timer = 45;                 // seconds per decision; 0 = off; one of 0, 20, 30, 45, 60, 90
-  public boolean openPoints = false;     // false: everybody sees only how many pebbles the others have, until the game is over; true: also their points (players[i].total)
 }
 public final class Game {
   public Game(Settings s, int players, long seed);          // deals round 1; same seed + same actions = same game

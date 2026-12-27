@@ -20,7 +20,7 @@ public final class GameView {
         m.put("you", seat);
         m.put("target", g.s.target);
         List<Object> players = new ArrayList<>();
-        for (Player p : g.players) players.add(player(p, over || g.s.openPoints));
+        for (Player p : g.players) players.add(player(p, over));
         m.put("players", players);
 
         Map<String, Object> mine = new LinkedHashMap<>();

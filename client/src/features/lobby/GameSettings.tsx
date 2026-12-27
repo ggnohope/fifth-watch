@@ -17,10 +17,6 @@ export function GameSettings({ settings, host, players }: { settings: SettingsJ;
         label={t('lobby.timer')} value={settings.timer} disabled={!host} onChange={(timer) => setSettings({ ...settings, timer })}
         options={TIMERS.map((n) => ({ value: n, text: n ? t('lobby.secShort', { n }) : t('lobby.noTimer') }))}
       />
-      <Choice
-        label={t('lobby.points')} value={settings.openPoints ? 'open' : 'hidden'} disabled={!host} onChange={(v) => setSettings({ ...settings, openPoints: v === 'open' })}
-        options={[{ value: 'hidden', text: t('lobby.points.hidden') }, { value: 'open', text: t('lobby.points.open') }]}
-      />
       {!host && <p className="dim">{t('lobby.hostOnly')}</p>}
       <div className="lobby-houses">
         <span className="moth"><Glyph id="moth" size={30} /></span><span className="viper"><Glyph id="viper" size={30} /></span>

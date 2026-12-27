@@ -7,7 +7,7 @@ Where the published text is silent, the line is marked **ours**: a choice made h
 
 - 4 to 11 players. Houses Moth and Viper get the same number of scrolls, ranks 1, 2, 3 ... (1 is best). An odd table adds the Stray.
 - 33 ninja cards, no two alike: Lookout, Diviner, Masker, Sleepwalker and Shade, each numbered 1 to 6, and three special cards: Mirror, Martyr, Mastermind.
-- Honor pebbles are worth 2, 3 or 4. Mix in the bag: 2, 2, 3, 3, 4, repeated (**ours**; the bag refills when empty). The bag holds seven such mixes, 35 pebbles. You see your own pebbles, others see how many you hold, but not your points. The host can open everybody's points (**ours**).
+- Honor pebbles are worth 2, 3 or 4. Mix in the bag: 2, 2, 3, 3, 4, repeated (**ours**; the bag refills when empty). The bag holds seven such mixes, 35 pebbles. You see your own pebbles, others see how many you hold, but not your points.
 
 | Here | Original | Watch |
 | --- | --- | --- |

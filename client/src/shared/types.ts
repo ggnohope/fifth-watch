@@ -25,7 +25,7 @@ export interface PlayerJ {
   /** Whether the scroll lies open for all, and then what it shows. */
   open: boolean;
   house: House | null;
-  /** Points; missing until the game is over, unless the host has opened them (SettingsJ.openPoints). */
+  /** Points; missing until the game is over. */
   total?: number;
 }
 
@@ -114,8 +114,7 @@ export interface GameJ {
 
 export type BotLevel = 'easy' | 'normal';
 export interface SeatJ { name: string; online: boolean; out: boolean; bot?: BotLevel }
-/** openPoints: everybody sees everybody's points, not only the number of pebbles. */
-export interface SettingsJ { target: number; timer: number; openPoints: boolean }
+export interface SettingsJ { target: number; timer: number }
 export interface ChatJ { id: number; seat: number; text?: string; say?: string; about?: number; dead?: boolean }
 
 export interface StateMsg {

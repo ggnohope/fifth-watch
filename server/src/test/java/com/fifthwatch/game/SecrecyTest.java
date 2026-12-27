@@ -28,7 +28,6 @@ class SecrecyTest {
         for (int n = Game.MIN_PLAYERS; n <= Game.MAX_PLAYERS; n++) for (int k = 0; k < 6; k++) {
             Random r = new Random(100L * n + k);
             Settings s = new Settings();
-            s.openPoints = false;
             Game g = new Game(s, n, r.nextLong());
             while (!g.phase.equals("over")) {
                 boolean choosing = "choose".equals(g.stage) && g.pending.size() > 1;
