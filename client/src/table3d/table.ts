@@ -50,6 +50,7 @@ export class Table implements Stage {
   readonly L: Layout;
   readonly pieces: Pieces;
   homeCam!: Cam;
+  open = 1;
   names: string[];
   private kept = new Map<string, unknown>();
   private scenery: Solid[] = [];

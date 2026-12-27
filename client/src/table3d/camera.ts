@@ -39,8 +39,8 @@ export class Camera {
     this.cur = { ...this.home, yaw: still ? 0 : 14 };
   }
 
-  /** The size of the picture on the page, and the edges that are covered. */
-  frame(w: number, h: number, inset: Inset, tagRoom: number) {
+  /** The size of the picture on the page, and the edges that are covered. Gives the part of its width that stays free. */
+  frame(w: number, h: number, inset: Inset, tagRoom: number): number {
     const { top = 0, right = 0, bottom = 0, left = 0 } = inset;
     this.asp = w / Math.max(1, h);
     const f = { x0: -1 + (2 * left) / w, x1: 1 - (2 * right) / w, y0: -1 + (2 * bottom) / h, y1: 1 - (2 * (top + tagRoom)) / h };
@@ -54,6 +54,7 @@ export class Camera {
     this.home = { ...this.home, pitch };
     if (!this.touched) this.goal = { ...this.goal, pitch };
     this.settleFit();
+    return (f.x1 - f.x0) / 2;
   }
   private settleFit() {
     // A sheet that asks something shows your own cards itself, so your side of the table may lie under it; the others stay large enough to tap.

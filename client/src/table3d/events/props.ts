@@ -294,8 +294,8 @@ export function flock(st: Stage, out: Solid[], s: number, t0: number, c: Vec, { 
   }
 }
 
-/** Keeps things in the picture on narrow screens: 1 on a wide one, smaller when it is taller than wide. */
+/** Keeps things in the free part of the picture: 1 where that is wide, smaller where it is narrow. */
 export const fit = (st: Stage, wide = 1.42) => {
   const { width: w, height: h } = st.R.canvas;
-  return clamp(w / Math.max(1, h) / wide, 0.34, 1);
+  return clamp((w * st.open) / Math.max(1, h) / wide, 0.34, 1);
 };

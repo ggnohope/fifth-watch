@@ -124,6 +124,8 @@ export interface Stage {
   sashOf(seat: number): string;
   /** The player's own camera as it is now: hold things up before this one. */
   homeCam: Cam;
+  /** The part of the picture's width that no panel covers, 0..1. */
+  open: number;
   /** Makes something once per renderer, e.g. a smear picture. */
   once<T>(key: string, make: () => T): T;
 }

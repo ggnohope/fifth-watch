@@ -5,6 +5,8 @@ Viper, send their people into the same courtyard. Nobody knows who is who. In fi
 looks, tricks and strikes; at dawn the house with the best rank still standing wins the round. Computer players can
 fill empty seats. The page speaks Vietnamese and English.
 
+Play: https://fifth-watch.onrender.com (a free server: after a quiet while the first visit takes about a minute)
+
 The rules follow the board game *Night of the Ninja* by Justin Gary (Brotherwise Games). Names, characters, symbols
 and all pictures here are our own. This is a private fan project, not affiliated with or endorsed by the makers.
 
@@ -29,6 +31,12 @@ One file for a server: `cd server && ./mvnw package`, then `java -jar target/fif
 | --- | --- |
 | `PORT` | default 8080 |
 | `DATA_DIR` | where rooms are kept, default `data`; `none` keeps them in memory only |
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/ci.yml`: types, all tests, and whole games over real sockets against both the
+jar and the Docker image with 512 MB. Only when that is green does Render build and publish it (`render.yaml`). The free
+plan has no disk, so running games end with a new deploy; mount one at `/app/data` to keep them.
 
 ## How it is built
 

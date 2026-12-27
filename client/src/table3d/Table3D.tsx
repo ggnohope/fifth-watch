@@ -241,7 +241,7 @@ class Running {
   retag() { this.stale = true; this.wake(); }
   measure() {
     const { clientWidth: w, clientHeight: h } = this.box;
-    if (w && h) this.camera.frame(w, h, this.props.current.inset ?? {}, 26);
+    if (w && h) this.table.open = this.camera.frame(w, h, this.props.current.inset ?? {}, 26);
     this.wake();
   }
   private wake() { this.dirty = 40; }
@@ -275,6 +275,8 @@ class Running {
   }
   /** Drawing falls behind: first fewer points, then, if the player left the choice to us, a lighter level. */
   private breathe(dt: number, busy: boolean) {
+    // A window behind others is drawn about twice a second: that says nothing about the machine.
+    if (dt > 0.35) return;
     if (dt <= (busy ? 0.042 : 0.085)) { this.slow = Math.max(0, this.slow - 0.4); return; }
     if (++this.slow <= 14) return;
     this.slow = 0;
