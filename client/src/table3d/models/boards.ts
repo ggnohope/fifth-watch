@@ -25,7 +25,7 @@ export function board(g, L, i) {
       for (const [q, r] of [[0.2, 3.27], [0.8, 3.27], [0.2, 3.17]]) g.at(M.t(Math.sin(a + (b - a) * q) * (r + L.o), 0.098, Math.cos(a + (b - a) * q) * (r + L.o)), () => g.ball(0.013, 0.008, 0.013, 6));
     }
     for (let k = 0; k < 9; k++) { const u = R(), out = R() < 0.62, a = -half + 2 * half * u, s = 0.1 + R() * 0.14; g.at([M.ry(a), M.t(0, 0, (out ? 3.36 : 2.2) + L.o)], () => heap(g, 0, 0, s * 2.4, s * 0.7, out ? 0.1 : 0.075, k + i, -0.016)); }
-    const [x, z] = LAMP(i); // a little snow where its paper lamp stands
+    const [x, z] = LAMP(L, i); // a little snow where its paper lamp stands
     heap(g, x, z + 0.14 + L.o, 0.26, 0.14, 0.09, i + 60);
   });
 }
@@ -39,9 +39,9 @@ export function andon(g, hot, seed = 1) {
   if (hot) heap(g, 0, 0, 0.14, 0.13, 0.05, seed + 3, 0.43);
 }
 /** Where a lamp stands in its place's space: upright and lit, or fallen and out. */
-export const lampM = (L, i, hot) => { const [x, z] = LAMP(i); return hot ? M.chain(L.seatM(i, x, 0, z), M.ry(-0.3)) : M.chain(L.seatM(i, x - 0.05, 0.1, z + 0.05), M.ry(0.7), M.rx(1.42)); };
+export const lampM = (L, i, hot) => { const [x, z] = LAMP(L, i); return hot ? M.chain(L.seatM(i, x, 0, z), M.ry(-0.3)) : M.chain(L.seatM(i, x - 0.05, 0.1, z + 0.05), M.ry(0.7), M.rx(1.42)); };
 /** Black dish under a player's Honor. */
-export const dish = (g) => mt(g, '#17181c', 'wood', 0.3, 1, WET).cyl(0.25, 0.05, 28, 0.014);
+export const dish = (g) => mt(g, '#17181c', 'wood', 0.3, 1, WET).cyl(0.3, 0.05, 32, 0.014);
 /** A lacquer tray for a pile of cards. */
 export function pileTray(g, seed) {
   mt(g, '#1d1e23', 'wood', 0.6, 1.1, [0.6, 0, 0, 0.15]).at(M.t(0, -0.01, 0), () => g.box(0.7, 0.045, 0.95, 0.016));

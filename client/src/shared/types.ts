@@ -25,7 +25,7 @@ export interface PlayerJ {
   /** Whether the scroll lies open for all, and then what it shows. */
   open: boolean;
   house: House | null;
-  /** Points; missing while the host keeps them hidden (SettingsJ.openPoints), until the game is over. */
+  /** Points; missing until the game is over, unless the host has opened them (SettingsJ.openPoints). */
   total?: number;
 }
 

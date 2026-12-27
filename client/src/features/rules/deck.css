@@ -1,6 +1,5 @@
 .deck { container-type: inline-size; }
 .deck > p { margin: 0 0 14px; max-width: 76ch; }
-.deck > ul + p { margin: 14px 0 0; }
 .deck ul { list-style: none; margin: 0; padding: 0; }
 .deck-kinds { display: grid; gap: 8px; }
 @container (min-width: 500px) { .deck-kinds { grid-template-columns: 1fr 1fr; } }
@@ -21,11 +20,8 @@
 .deck-legend { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 0 0 10px !important; font-size: 13px; color: var(--moon); }
 .deck-legend li { display: flex; align-items: center; gap: 7px; }
 .deck-legend i { width: 16px; height: 16px; border-radius: 4px; }
-.deck-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px 26px; margin-top: 14px; }
-.deck-more p { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; line-height: 1.4; color: var(--moon); }
-.deck-houses { flex: none; display: flex; gap: 4px; }
-.deck-houses .glyph:nth-child(1) { color: var(--moth-lit); } .deck-houses .glyph:nth-child(2) { color: var(--viper-lit); } .deck-houses .glyph:nth-child(3) { color: var(--stray-lit); }
-.deck-bag { flex: none; display: flex; gap: 9px; color: var(--snow); }
-.deck-bag span { display: flex; align-items: center; gap: 3px; }
-.deck-bag .pebble-face { width: 26px; }
-.deck-bag i { font-style: normal; font-weight: 600; font-size: 14px; }
+.deck-more { display: flex; flex-wrap: wrap; gap: 8px 30px; margin-top: 14px; }
+.deck-more ul { display: flex; gap: 14px; }
+.deck-more li { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 15px; }
+.deck-more .moth .glyph { color: var(--moth-lit); } .deck-more .viper .glyph { color: var(--viper-lit); } .deck-more .stray .glyph { color: var(--stray-lit); }
+.deck-more .pebble-face { width: 26px; }

@@ -12,6 +12,3 @@ export const MASKER_CARDS = MASKERS.map((_, k) => `masker${k + 1}` as CardId);
 
 /** The bag of Honor pebbles when full: how many are worth what. */
 export const BAG = [{ value: 2, count: 14 }, { value: 3, count: 14 }, { value: 4, count: 7 }] as const;
-
-/** Three cards for everybody, of which each keeps two and one goes to the middle; the rest stays away. */
-export const dealFor = (players: number) => ({ dealt: 3 * players, held: 2 * players, middle: players, away: DECK_SIZE - 3 * players, chance: (3 * players) / DECK_SIZE });

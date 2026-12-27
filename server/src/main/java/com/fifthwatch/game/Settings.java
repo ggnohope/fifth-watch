@@ -11,8 +11,8 @@ public final class Settings {
     public int target = 10;
     /** Seconds per decision; 0 = no limit. */
     public int timer = 45;
-    /** Whether everybody sees how many points the others have, or only how many pebbles, as in the board game. */
-    public boolean openPoints = true;
+    /** Whether everybody sees how many points the others have; if not, only how many pebbles, as in the board game. */
+    public boolean openPoints = false;
 
     /** Anything missing or strange falls back to the default, anything out of range to the nearest allowed value. */
     public static Settings fromJson(Map<String, Object> m) {

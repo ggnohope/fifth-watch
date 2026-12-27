@@ -6,7 +6,7 @@ import type { GameJ, HouseId, ResultJ } from '../../shared/types';
 import { listOf } from '../../shared/words';
 import { Sheet, type Send } from './actions/Sheet';
 import type { Deadline } from './Countdown';
-import { pointsOf, pointsText } from './points';
+import { pointsOpen } from './points';
 
 interface Props { game: GameJ; names: string[]; deadline: Deadline | null; host: boolean; send: Send }
 
@@ -19,7 +19,7 @@ function whyText(r: ResultJ, who: (seat: number) => string): string {
 function HouseColumn({ house, result, names, game }: { house: HouseId; result: ResultJ; names: string[]; game: GameJ }) {
   const members = result.houses.filter((h) => h.house === house).sort((a, b) => a.rank - b.rank);
   if (!members.length) return null;
-  const last = result.compare[result.compare.length - 1];
+  const last = result.compare[result.compare.length - 1], open = pointsOpen(game.players);
   // The rank that settled it, where ranks did.
   const deciding = result.why === 'rank' && house === result.winner ? last?.[house as 'moth' | 'viper'] : null;
   return (
@@ -33,7 +33,7 @@ function HouseColumn({ house, result, names, game }: { house: HouseId; result: R
               {house !== 'stray' && <span className="dawn-rank">{m.rank}</span>}
               <span className="dawn-name"><b>{m.seat === game.you ? t('You') : names[m.seat]}</b>{!m.alive && <small className="dawn-dead">{t('p.dead')}</small>}{award?.why === 'stray' && <small>{t('dawn.stray')}</small>}</span>
               {award && <PebbleFace value={award.value} />}
-              <span className="dawn-points">{pointsText(pointsOf(game.players[m.seat], game))}</span>
+              {open && <span className="dawn-points">{t('p.points', { n: game.players[m.seat].total ?? 0 })}</span>}
             </li>
           );
         })}

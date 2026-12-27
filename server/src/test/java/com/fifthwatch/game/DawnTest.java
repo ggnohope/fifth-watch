@@ -198,8 +198,8 @@ class DawnTest {
         assertEquals(0, Settings.fromJson(Map.of("timer", 0)).timer);
         assertEquals(20, Settings.fromJson(Map.of("timer", 1)).timer);
         assertEquals(90, Settings.fromJson(Map.of("timer", 5000)).timer);
-        assertTrue(Settings.fromJson(Map.of("openPoints", "no")).openPoints);
-        assertFalse(Settings.fromJson(Map.of("openPoints", false)).openPoints);
-        assertEquals(Map.of("target", 12, "timer", 30, "openPoints", true), Settings.fromJson(Map.of("target", 12, "timer", 31)).toJson());
+        assertFalse(Settings.fromJson(Map.of("openPoints", "yes")).openPoints);
+        assertTrue(Settings.fromJson(Map.of("openPoints", true)).openPoints);
+        assertEquals(Map.of("target", 12, "timer", 30, "openPoints", false), Settings.fromJson(Map.of("target", 12, "timer", 31)).toJson());
     }
 }

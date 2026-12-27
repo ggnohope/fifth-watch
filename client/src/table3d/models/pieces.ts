@@ -20,7 +20,11 @@ export function pieces(R: Renderer): Pieces {
     if (!body[kind]) {
       const g = new Geo();
       g.set({ card: art.edge, house: art.plaqueEdge, pebble: art.tokenEdge }[kind], art.mat);
-      g.at(M.t(0, -t / 2, 0), () => (kind === 'pebble' ? g.cyl(PEBBLE.r, t, 28, 0.012) : g.box(w, t, h, 0.014)));
+      if (kind === 'pebble') {
+        const { r, foot } = PEBBLE;
+        g.at(M.t(0, -t / 2, 0), () => g.cyl(r, t - foot, 28, 0.012));
+        g.set('#17181c', art.mat).at(M.t(0, t / 2 - foot, 0), () => g.cyl(r - 0.02, foot, 28, 0.002));
+      } else g.at(M.t(0, -t / 2, 0), () => g.box(w, t, h, 0.014));
       body[kind] = R.mesh(g);
     }
     const back = (backs[kind] ??= R.decal({ card: art.cardBack, house: art.houseBack, pebble: art.tokenBack }[kind](), w, h, true)),

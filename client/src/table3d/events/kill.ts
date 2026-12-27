@@ -60,6 +60,8 @@ interface Script {
   stands?: boolean;
   /** Slant of the stroke. */
   tilt: number;
+  /** Where he lands or steps up stands the dish of this seat: it is out of the picture from the cut to there until the next one. */
+  clear?: { seat: number; from: number; to: number };
 }
 interface Drawn { actors: Solid[]; decals: Picture[]; halos: Picture[]; lamps: NonNullable<Frame['lamps']> }
 
@@ -224,7 +226,7 @@ function shade(st: Stage, by: number, seat: number, short: boolean, martyr: bool
     run = steady((s) => facingRun(G, A.RUN, clamp((s - T.go) / (T.jump - T.go)), A.runAt(s)), T.go, T.jump, around, 0.9),
     leap = steady((s) => underLeap(G, clamp((s - T.jump) / (T.hit - T.jump)), A.leapAt(s)), T.jump, T.hit, around, 1);
   return {
-    beats, G, flash: 'paper', tilt: -0.24,
+    beats, G, flash: 'paper', tilt: -0.24, clear: { seat, from: T.go, to: beats.cut },
     from: { p: A.leapAt(T.hit), h: G.heading(1) },
     killer: A.act,
     victim: waiting(seat, G.B, T.jump + 0.2, martyr),
@@ -273,7 +275,7 @@ function sleeper(st: Stage, by: number, seat: number, short: boolean, martyr: bo
     places = G.place === 0 ? [G.by(1.5, 1.15, 0.5), G.by(-1.5, 1.15, 0.5), G.by(1.7, 1.1, -1.5), G.by(-1.7, 1.1, -1.5)] : [G.by(1.32, 1, 1.42), G.by(-1.32, 1, 1.42), G.by(2, 1, 0.8), G.by(1.8, 1, -1.5), G.by(-1.8, 1, -1.5)],
     comes = steady(watched(places.reduce((a, b) => (seen(b) > seen(a) + 0.08 ? b : a))), leave, beats.hit, around, 1);
   return {
-    beats, G, flash: 'ink', tilt: 0.12,
+    beats, G, flash: 'ink', tilt: 0.12, clear: { seat, from: leave, to: beats.cut },
     from: { p: G.way(0.97), h: G.heading(0.97) },
     killer: (s) => {
       const first = short ? 0.06 : 0.2;
@@ -390,7 +392,7 @@ function mirror(st: Stage, by: number, seat: number, short: boolean): Script {
       return aim(mixed(G.by(-0.25, 0.75, -2.9), G.by(-0.05, 0.8, -2.5), ease(u)), G.by(lerp(0.15, 0.4, ease(u)), 0.98, 0.3), 46);
     }, cut, beats.hit, around, 1.7);
   return {
-    beats, G, flash: 'paper', tilt: 0.3,
+    beats, G, flash: 'paper', tilt: 0.3, clear: { seat: by, from: T.go, to: cut },
     from: { p: behind, h: face },
     killer: (s) => {
       if (s < T.hit) return waiting(by, there.B, T.jump + 0.12, false)(s);
@@ -653,7 +655,7 @@ const killed: NonNullable<EventAnims['killed']> = (st, ev, before) => {
       }
       return {
         ...out, look: look(s, c), cam: s >= T.len - 0.02 ? null : c,
-        hide: { figures: [ev.by, ev.seat], lamps: [ev.seat], rings: s > 0.1 && s < T.home + 0.3 },
+        hide: { figures: [ev.by, ev.seat], lamps: [ev.seat], rings: s > 0.1 && s < T.home + 0.3, pieces: !short && Q.clear && s >= Q.clear.from && s < Q.clear.to ? [`pebble:${Q.clear.seat}`] : [] },
       };
     },
   };

@@ -35,17 +35,22 @@ export const AT = {
   scroll: -0.74, // x of the house scroll in that row
   cards: [0.04, 0.66], // x of the two ninja cards
   board: 0.07, // height of the board's top
-  tray: [0.93, 3.55], // x, z of the dish with the Honor pebbles
 };
 export const CARD = { w: 0.58, h: 0.82, t: 0.035 };
 export const SCROLL = { w: 0.56, h: 0.82, t: 0.055 };
-export const PEBBLE = { r: 0.17, t: 0.07 };
+/** foot: a dark foot so high on the side of the value, so that a dark line parts two that lie on each other. */
+export const PEBBLE = { r: 0.17, t: 0.12, foot: 0.034 };
+/** The Honor of the others lies in stacks of so many, a little bigger than yours: everybody counts it from his chair. */
+export const STACK = { high: 5, big: 1.25 };
 /** Your own figure steps aside, so that it does not stand in front of your cards. */
 export const SIDE = 1;
 /** Size of a figure on the table. */
 export const BIG = 1.14;
-/** Where a place's paper lamp stands (x, z); yours is beside your desk. */
-export const LAMP = (place: number): [number, number] => (place ? [-0.97, 3.56] : [-2.62, 4.62]);
+/** The side of a figure that is nearer to you: his Honor lies there, where he does not stand before it. */
+const near = (L: Layout, place: number) => (Math.sin(L.angle(place)) > 0.01 ? -1 : 1);
+/** Where the dish with a place's Honor pebbles stands (x, z), and on the other side its paper lamp; yours is beside your desk. */
+export const DISH = (L: Layout, place: number): [number, number] => [0.96 * near(L, place), 3.58];
+export const LAMP = (L: Layout, place: number): [number, number] => (place ? [-0.97 * near(L, place), 3.56] : [-2.62, 4.62]);
 /** Things in the middle grow with the ring, so that it is never empty. */
 export const tall = (L: Layout) => 1 + L.o * 0.42;
 

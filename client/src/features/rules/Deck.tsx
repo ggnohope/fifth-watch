@@ -1,16 +1,14 @@
 import { PebbleFace } from '../../shared/CardFace';
 import { cardParts, Glyph } from '../../shared/glyphs';
-import { getLang, t } from '../../shared/i18n';
+import { t } from '../../shared/i18n';
 import type { CardId } from '../../shared/types';
 import { cardKind, cardName } from '../../shared/words';
-import { BAG, dealFor, DECK_SIZE, KINDS } from './cards';
+import { BAG, DECK_SIZE, KINDS } from './cards';
 import './deck.css';
 
 /** What you know about a card this round, strongest first: it is yours, lies open, somebody holds it, or it went through your hands. */
 export interface Seen { how: 'mine' | 'open' | 'held' | 'passed'; who?: string }
 const HOWS = ['mine', 'open', 'held', 'passed'] as const;
-
-const decimal = (x: number) => x.toLocaleString(getLang(), { maximumFractionDigits: 1 });
 
 function CardChip({ id, seen }: { id: CardId; seen?: Seen }) {
   const p = cardParts(id), special = 'special' in p;
@@ -25,16 +23,14 @@ function CardChip({ id, seen }: { id: CardId; seen?: Seen }) {
 }
 
 /**
- * All 33 cards at a glance: how many there are of each kind, how likely one is dealt, and in a game what you already
- * know about each. houses: also which scrolls this many players make.
+ * All 33 cards at a glance: how many there are of each kind, and in a game what you already know about each. Below
+ * them the other pieces, counted. houses: also the scrolls this many players make.
  */
 export function Deck({ players, seen, houses = true }: { players: number; seen?: Map<CardId, Seen>; houses?: boolean }) {
-  const { dealt, held, middle, away, chance } = dealFor(players), each = players >> 1;
-  const dealtText = t(away ? 'deck.dealt' : 'deck.dealt.all', { n: players, d: dealt, h: held, m: middle, r: away });
-  const words = <p>{t('deck.d', { n: DECK_SIZE })} {dealtText} {away > 0 && t('deck.chance', { x: decimal(6 * chance), p: Math.round(100 * chance) })}</p>;
+  const each = players >> 1, scrolls = ([['moth', each], ['viper', each], ['stray', players % 2]] as const).filter(([, n]) => n > 0);
   return (
     <div className="deck">
-      {seen ? <ul className="deck-legend">{HOWS.map((h) => <li key={h}><i className={`is-${h}`} aria-hidden="true" />{t(`deck.legend.${h}`)}</li>)}</ul> : words}
+      {seen ? <ul className="deck-legend">{HOWS.map((h) => <li key={h}><i className={`is-${h}`} aria-hidden="true" />{t(`deck.legend.${h}`)}</li>)}</ul> : <p>{t('deck.dealt', { d: 3 * players, n: DECK_SIZE })}</p>}
       <ul className="deck-kinds">
         {KINDS.map(({ id, cards }) => (
           <li key={id}>
@@ -43,10 +39,9 @@ export function Deck({ players, seen, houses = true }: { players: number; seen?:
           </li>
         ))}
       </ul>
-      {seen && words}
       <div className="deck-more">
-        {houses && <p><span className="deck-houses" aria-hidden="true"><Glyph id="moth" size={22} /><Glyph id="viper" size={22} />{players % 2 === 1 && <Glyph id="stray" size={22} />}</span>{t(players % 2 ? 'deck.houses.stray' : 'deck.houses', { n: each })}</p>}
-        <p><span className="deck-bag">{BAG.map((b) => <span key={b.value}><PebbleFace value={b.value} quiet /><i>×{b.count}</i></span>)}</span>{t('deck.bag')}</p>
+        {houses && <ul>{scrolls.map(([h, n]) => <li key={h} className={h} title={t(`house.${h}`)}><Glyph id={h} size={24} label={t(`house.${h}`)} />×{n}</li>)}</ul>}
+        <ul title={t('deck.bag')}>{BAG.map((b) => <li key={b.value}><PebbleFace value={b.value} />×{b.count}</li>)}</ul>
       </div>
     </div>
   );

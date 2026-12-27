@@ -19,7 +19,7 @@ export function GameSettings({ settings, host, players }: { settings: SettingsJ;
       />
       <Choice
         label={t('lobby.points')} value={settings.openPoints ? 'open' : 'hidden'} disabled={!host} onChange={(v) => setSettings({ ...settings, openPoints: v === 'open' })}
-        options={[{ value: 'open', text: t('lobby.points.open') }, { value: 'hidden', text: t('lobby.points.hidden') }]}
+        options={[{ value: 'hidden', text: t('lobby.points.hidden') }, { value: 'open', text: t('lobby.points.open') }]}
       />
       {!host && <p className="dim">{t('lobby.hostOnly')}</p>}
       <div className="lobby-houses">

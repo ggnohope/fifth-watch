@@ -113,13 +113,10 @@
 .away .player-name { opacity: .7; }
 .mini { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 1px 5px 1px 4px; border-radius: 4px; background: #fbfaf6; color: var(--ink); font: 400 16px / 1.25 var(--show); }
 .mini.acted { background: #a9adb5; }
-.player-points { flex: none; display: grid; justify-items: end; line-height: 1.2; white-space: nowrap; }
-.player-points b { font-weight: 600; font-size: 15px; }
-.player-points small { font-size: 12px; color: var(--moon); }
-.turn .player-points small { color: #fff; }
+.player-points { flex: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.player-pebbles .pebble-face { display: none; }
 .player-way { position: relative; display: block; height: 3px; margin: 0 10px 5px; border-radius: 2px; background: #ffffff1f; overflow: hidden; }
 .player-way i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--moon); }
-.player-way i:first-child { opacity: .4; }
 /* One more pebble may win the game: everybody should see that coming. */
 .player-way.close i { background: #ff5a3a; }
 .turn .player-way i { background: #fff; }
@@ -237,7 +234,6 @@
 
 .deck-panel { padding: 14px 16px 16px; }
 .deck-panel h2 { margin: 0 0 8px; font: 400 26px / 1.15 var(--show); }
-.deck-panel .deck > p, .deck-panel .deck-more p { font-size: 14px; line-height: 1.45; }
 /* Six kinds have to fit beside the table without scrolling. */
 .deck-panel .deck-kinds { gap: 0; }
 .deck-panel .deck-kinds > li { padding: 7px 0 8px; border-radius: 0; background: none; }
@@ -257,6 +253,8 @@
 .dock .phrases { max-height: 78%; }
 .dock .phrase-list button { min-height: 44px; }
 .dock .player { min-height: 46px; }
+.dock .player-pebbles { flex: none; display: flex; padding-left: 6px; }
+.dock .player-pebbles .pebble-face { display: block; width: 20px; margin-left: -6px; }
 .dock .dawn-name small { display: block; }
 /* Narrow columns: the points go under the name. */
 .dock .dawn-house li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 6px; padding: 3px 0; }

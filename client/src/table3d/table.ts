@@ -4,7 +4,7 @@
  */
 import { ROLES, type CardId, type House } from '../shared/types';
 import { Geo } from './geo';
-import { AT, BIG, CARD, deskM, LAMP, layout, PEBBLE, SCROLL, tall, type Layout } from './layout';
+import { AT, BIG, CARD, deskM, DISH, LAMP, layout, PEBBLE, SCROLL, STACK, tall, type Layout } from './layout';
 import { between as nightBetween, reach, weather } from './light';
 import { clamp, lerp, M, PI, rng, smooth, type Mat, type Vec } from './math';
 import { andon, board, dish, lampM, LEAF, pile, PILE, pileTray } from './models/boards';
@@ -164,7 +164,7 @@ export class Table implements Stage {
   }
   lampAt(seat: number): Vec {
     const i = this.place(seat),
-      [x, z] = LAMP(i);
+      [x, z] = LAMP(this.L, i);
     return this.L.seatP(i, x, 0.3, z);
   }
   private dish() { return this.once('dish', () => this.mesh((g) => dish(g))); }
@@ -172,6 +172,13 @@ export class Table implements Stage {
   private sheets() { return this.once('sheets', () => this.mesh((g) => pile(g, CARD.w, CARD.h))); }
   private halo(rgb: string, core: number) { return this.once(`halo:${rgb}`, () => this.R.decal(glowFace(rgb, core), 1, 1)); }
   tagAt(seat: number, alive: boolean): Vec { return tagAt(this.L, this.place(seat), seat, alive); }
+  /** The first stack of somebody's Honor, for the name tags to keep clear of. Yours lies on your desk. */
+  honorAt(seat: number, pebbles: number): { foot: Vec; top: Vec; r: number } | null {
+    const i = this.place(seat);
+    if (!i || !pebbles) return null;
+    const at = (k: number) => M.pt(this.stacked(i, k), [0, 0, 0]).slice(0, 3);
+    return { foot: at(0), top: at(Math.min(pebbles, STACK.high) - 1), r: PEBBLE.r * STACK.big };
+  }
   /** Middle and half height of the figure of a seat, for fingers and target rings. */
   bodyAt(seat: number, alive: boolean): { p: Vec; r: number } {
     const m = alive ? this.stand(seat) : this.lie(seat);
@@ -206,14 +213,17 @@ export class Table implements Stage {
       return this.onBoard(i, q.x[Math.min(at, q.x.length - 1)], CARD.t, 2 + at, kind === 'played', q.s);
     }
     if (kind === 'hand') return this.onDesk(PLACE.hand + (k - (hand - 1) / 2) * Math.min(PLACE.step, (2 * PLACE.step) / Math.max(1, hand - 1)), CARD.h / 2, CARD.t);
-    if (i) {
-      // six on the dish, the next six in the snow beside it
-      const pile = Math.floor(k / 6),
-        r = rng(i * 17 + k * 5 + 3),
-        [x, z] = AT.tray;
-      return M.chain(this.L.seatM(i, x + pile * 0.4 + (r() - 0.5) * 0.03, (pile ? 0.01 : 0.05) + PEBBLE.t / 2 + (k % 6) * (PEBBLE.t + 0.002), z + pile * 0.06 + (r() - 0.5) * 0.03), M.ry(k * 1.7 + i), M.rz(PI));
-    }
+    if (i) return this.stacked(i, k);
     return this.pebbleOnDesk(k, Math.max(1, seat.pebbles, state.me.pebbles.length));
+  }
+  /** Pebble k of place i: on the stack on his dish, or, past the first five, on the next one in the snow beside it. */
+  private stacked(i: number, k: number): Mat {
+    const { high, big } = STACK,
+      [x, z] = DISH(this.L, i),
+      stack = Math.floor(k / high),
+      r = rng(i * 17 + k * 5 + 3),
+      loose = () => (r() - 0.5) * 0.03;
+    return M.chain(this.L.seatM(i, x + Math.sign(x) * stack * 0.5 + loose(), (stack ? 0.01 : 0.05) + ((k % high) + 0.5) * PEBBLE.t * big, z + loose()), M.ry(k * 1.7 + i), M.rz(PI), M.s(big));
   }
   /** Your pebbles stand in the dish of the desk: one row of three, or smaller ones in more rows. */
   private pebbleOnDesk(k: number, count: number): Mat {
@@ -299,7 +309,10 @@ export class Table implements Stage {
       }
       if (!hide?.lamps?.includes(x.seat)) out.solids.push(this.lamp(x.seat, x.alive));
       const i = this.place(x.seat);
-      if (i && x.pebbles) out.solids.push({ mesh: this.dish(), model: this.L.seatM(i, AT.tray[0], 0, AT.tray[1]) });
+      if (i && x.pebbles && !under(hide?.pieces, `pebble:${x.seat}`)) {
+        const [u, v] = DISH(this.L, i);
+        out.solids.push({ mesh: this.dish(), model: this.L.seatM(i, u, 0, v) });
+      }
     }
   }
 

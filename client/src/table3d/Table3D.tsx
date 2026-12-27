@@ -16,7 +16,7 @@ import { TIERS, type TierId } from './renderer';
 import type { Frame, Label, TableState } from './stage';
 import { knownHouses } from './state';
 import { Table } from './table';
-import { arrange, type Tag } from './tags';
+import { arrange, type Box, type Tag } from './tags';
 import { words } from './words';
 import './table3d.css';
 
@@ -338,7 +338,16 @@ class Running {
       const rank = aim ? 0 : state.acting?.seat === seat ? 1 : state.next === seat ? 2 : x.open ? 3 : x.alive ? 4 : 5;
       return { x: fx * w, y: fy * h, ...size, rank, must: aim };
     });
-    arrange(list, free).forEach((p, seat) => {
+    // Names make room for the Honor beside a figure, so that everybody can count it.
+    const piles = state.seats.flatMap((x, seat): Box[] => {
+      const pile = table.honorAt(seat, x.pebbles);
+      if (!pile) return [];
+      const [bx, by, z] = table.R.project(pile.foot),
+        [, ty] = table.R.project(pile.top),
+        r = this.px(pile.r, z, h);
+      return z < 0.5 ? [] : [{ x0: bx * w - r, x1: bx * w + r, y0: ty * h - r, y1: by * h + r }];
+    });
+    arrange(list, free, piles).forEach((p, seat) => {
       const el = els[seat],
         tag = el.querySelector<HTMLElement>('.t3d-tag')!,
         ring = el.querySelector<HTMLElement>('.t3d-ring');
@@ -374,10 +383,11 @@ class Running {
   /** Where a figure is on the page, and how big: never too small for a finger. */
   private body(seat: number, w: number, h: number) {
     const { p, r } = this.table.bodyAt(seat, this.director.told!.seats[seat]?.alive !== false),
-      [x, y, z] = this.table.R.project(p),
-      fov = (this.camera.cur.fov * Math.PI) / 360;
-    return { x: x * w, y: y * h, r: Math.max(24, ((r / Math.max(0.5, z)) * h) / (2 * Math.tan(fov))), z };
+      [x, y, z] = this.table.R.project(p);
+    return { x: x * w, y: y * h, r: Math.max(24, this.px(r, z, h)), z };
   }
+  /** Length r on the page, at distance z from the eye. */
+  private px(r: number, z: number, h: number) { return ((r / Math.max(0.5, z)) * h) / (2 * Math.tan((this.camera.cur.fov * Math.PI) / 360)); }
 
   // ------------------------------------------------------------------ hands
 
