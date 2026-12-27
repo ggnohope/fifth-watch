@@ -35,10 +35,11 @@
 .handheld .bar { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; display: flex; height: calc(var(--bar) + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom) 0; background: #101218; box-shadow: 0 -1px 0 var(--line); }
 .hand { flex: 1 1 auto; display: flex; align-items: center; gap: 9px; padding: 0 4px 0 10px; border: 0; background: none; text-align: left; }
 .hand-cards { display: flex; }
-.hand-cards .card-face { flex: none; width: 34px; filter: none; }
-.hand-cards .card-face + .card-face { margin-left: 4px; box-shadow: 0 0 0 1px #101218; border-radius: 3px; }
+.hand-cards > span { flex: none; width: 34px; }
+.hand-cards .card-face { filter: none; }
+.hand-cards > span + span { margin-left: 4px; box-shadow: 0 0 0 1px #101218; border-radius: 3px; }
 /* From four pictures on they lie over each other, like cards held in a hand. */
-.hand-cards:has(> :nth-child(4)) .card-face + .card-face { margin-left: -9px; }
+.hand-cards:has(> :nth-child(4)) > span + span { margin-left: -9px; }
 .hand-words { display: grid; line-height: 1.25; white-space: nowrap; }
 .hand-words b { font-size: 14px; font-weight: 600; }
 .hand-words small { font-size: 12px; color: var(--moon); }
@@ -47,9 +48,11 @@
 .handheld .tabs button { flex: none; width: 67px; min-height: 0; align-content: center; padding: 4px 0; font-size: 11px; }
 @media (max-width: 389px) {
   .handheld .tabs button { width: 63px; }
-  .hand-cards:has(> :nth-child(3)) .card-face { width: 31px; }
-  .hand-cards:has(> :nth-child(3)) .card-face + .card-face { margin-left: -5px; }
+  .hand-cards:has(> :nth-child(3)) > span { width: 31px; }
+  .hand-cards:has(> :nth-child(3)) > span + span { margin-left: -5px; }
 }
+
+.handheld .t3d-reset { display: grid; place-items: center; width: 42px; min-height: 42px; padding: 0; border-radius: 50%; background: #0b0d12b8; }
 
 /* ---------------------------------------------------------------- the question */
 .handheld .ask { position: absolute; z-index: 7; }
@@ -136,60 +139,88 @@
   .tall .ask, .tall .drawer { left: 50%; right: auto; width: 620px; margin-left: -310px; }
 }
 
-/* ---------------------------------------------------------------- held sideways: the bar stands at the right, your cards lie in the corner */
-.game.wide { --bar: 64px; --ask: 284px; --edge: -10px 0 30px #0007; }
-.game.wide .stage { inset: 0 calc(var(--bar) + env(safe-area-inset-right)) 0 0; }
-.game.wide .topbar { right: auto; height: 42px; padding-left: calc(12px + env(safe-area-inset-left)); }
-.game.wide .topbar p { flex: none; margin-right: 4px; }
-.game.wide .hud { top: calc(3px + env(safe-area-inset-top)); left: calc(118px + env(safe-area-inset-left)); right: 118px; gap: 3px; }
-.game.wide.asked:has(.sheet:not(.folded)) .hud { right: var(--ask); }
-.game.wide .watches { height: 36px; } .game.wide .watches .now { width: 34px; height: 34px; }
-.game.wide .caption { min-height: 28px; font-size: 14px; }
-.game.wide .bar { left: auto; top: 0; width: calc(var(--bar) + env(safe-area-inset-right)); height: auto; padding: 0 env(safe-area-inset-right) 0 0; box-shadow: -1px 0 0 var(--line); }
-.game.wide .tabs { flex: 1; flex-direction: column; justify-content: center; gap: 6px; }
-.game.wide .tabs button { width: auto; height: 62px; font-size: 11px; }
-.game.wide .tabs button[aria-pressed=true] { box-shadow: inset 3px 0 0 var(--snow); }
-.game.wide .hand { position: fixed; left: calc(8px + env(safe-area-inset-left)); bottom: calc(8px + env(safe-area-inset-bottom)); padding: 6px 12px 6px 7px; border-radius: 12px; background: #0b0d12b8; }
-.game.wide .hand[aria-expanded=true] { box-shadow: inset 0 0 0 2px var(--snow); }
-/* While you pick somebody the corner is needed: only the cards stay. */
-.game.wide.asked .hand { padding-right: 7px; }
+/* ---------------------------------------------------------------- held sideways: no bar at all
+   The picture runs from edge to edge. What there is to press stands in the four corners, a question and the drawers are
+   cards that float at the right. --l, --r: room to keep at the height of the camera; --corner: less, for the corners. */
+.game.wide { --bar: 0px; --ask: 284px; --top: 52px; --cover: #0f1118f0; --edge: 0 8px 28px #0009; --l: max(12px, env(safe-area-inset-left)); --r: max(12px, env(safe-area-inset-right)); --corner: max(12px, min(env(safe-area-inset-right), 26px)); }
+.game.wide.camera-left { --r: max(12px, min(env(safe-area-inset-right), 14px)); }
+.game.wide.camera-right { --l: max(12px, min(env(safe-area-inset-left), 14px)); }
+.game.wide .notch { width: var(--l); }
+.game.wide .stage { inset: 0; }
+
+.game.wide .topbar { top: calc(5px + env(safe-area-inset-top)); height: 42px; padding: 0 var(--corner); justify-content: space-between; }
+.game.wide .topbar p { flex: none; }
+.game.wide .topbar .btn-icon, .game.wide .tabs button { width: 42px; height: 42px; border-radius: 50%; background: #0b0d12b8; }
+.game.wide .bar { left: auto; bottom: auto; top: calc(5px + env(safe-area-inset-top)); right: calc(var(--corner) + 50px); height: auto; padding: 0; background: none; box-shadow: none; }
+.game.wide .tabs { gap: 8px; }
+.game.wide .tabs button { padding: 0; color: #fff; }
+.game.wide .tabs button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.game.wide .tabs button[aria-pressed=true] { background: var(--snow); color: var(--ink); box-shadow: none; }
+.game.wide .badge { top: -3px; left: auto; right: -4px; }
+
+.game.wide .hud { top: calc(5px + env(safe-area-inset-top)); gap: 4px; }
+.game.wide .watches { height: 38px; } .game.wide .watches .now { width: 36px; height: 36px; }
+.game.wide .caption { min-height: 28px; max-width: 46%; font-size: 14px; }
+
+/* Your cards, held in the hand: a fan in the corner, without a box around it. */
+.game.wide .hand { position: fixed; left: calc(var(--corner) - 2px); bottom: 12px; align-items: end; gap: 14px; padding: 8px 6px 0; }
+.game.wide .hand-cards > span { width: 46px; margin: 0; border-radius: 5px; box-shadow: 0 3px 10px #000a; transform-origin: 50% 130%; rotate: calc(var(--k) * 7deg); transition: translate .18s; }
+.game.wide .hand-cards > span + span, .game.wide .hand-cards:has(> :nth-child(4)) > span + span { margin-left: -5px; box-shadow: 0 3px 10px #000a; }
+.game.wide .hand[aria-expanded=true] { box-shadow: none; }
+.game.wide .hand[aria-expanded=true] .hand-cards > span, .game.wide .hand:active .hand-cards > span { translate: 0 -6px; }
+.game.wide .hand-words { margin-bottom: 2px; padding: 3px 11px; border-radius: 99px; background: #0b0d12b8; }
+.game.wide .hand-words small { display: none; }
+/* While you pick somebody the corner is needed: only the cards stay, a little smaller. */
 .game.wide.asked .hand-words { display: none; }
-.game.wide .ask, .game.wide .drawer { right: calc(var(--bar) + env(safe-area-inset-right)); top: 0; bottom: 0; width: var(--ask); }
-.game.wide .ask { display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
-.game.wide .sheet { pointer-events: auto; }
-.game.wide .sheet { max-height: 100%; border-radius: 16px 0 0 0; }
-.game.wide .drawer > header { padding-left: 14px; }
-.game.wide .drawer h2 { font-size: 21px; }
-.game.wide .drawer-back { padding: 0 10px; font-size: 13px; }
-.game.wide .drawer.of-chat, .game.wide .drawer.of-log { height: auto; }
-/* Clear of the line at the lower edge by which a phone is stroked from app to app. */
-.game.wide .sheet:not(.folded), .game.wide .drawer { padding-bottom: calc(env(safe-area-inset-bottom) * .6); }
+.game.wide.asked .hand-cards > span { width: 38px; }
+.game.wide .t3d-reset { margin: 0 calc(var(--corner) - 12px) 8px 0; }
+
+/* As wide as it is and as far as it stands from the edge: all that is taken from the table. */
+.game.wide .ask { right: 0; top: calc(var(--top) + env(safe-area-inset-top)); bottom: 10px; width: calc(var(--ask) + var(--r) + 8px); padding-right: var(--r); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; pointer-events: none; }
+.game.wide .sheet { width: var(--ask); max-height: 100%; border-radius: 16px; pointer-events: auto; }
+.game.wide .sheet.folded { width: auto; }
 .game.wide .sheet h2 { font-size: 22px; }
+.game.wide .sheet-buttons { flex-wrap: nowrap; }
+.game.wide .sheet-buttons .btn { flex: 1 1 0; padding: 6px 8px; font-size: 15px; }
+/* What only you were told stands over the table, not under the question. */
+.game.wide.asked:has(.sheet:not(.folded)) :is(.secret-note, .recap) { margin-right: calc(var(--ask) + var(--r) + 16px); }
+.game.wide:has(.dawn-houses) { --ask: 350px; }
+.game.wide .sheet:has(.dawn-houses) h2 { font-size: 20px; }
+.game.wide .dawn-mine { flex: 1 1 0; font-size: 14px; }
+.game.wide .dawn-mine ~ :is(.btn, .dim) { flex: 0 0 138px; }
+.game.wide .dawn-house h3 { font-size: 14px; gap: 6px; }
+.game.wide .drawer { right: var(--r); top: calc(var(--top) + 2px + env(safe-area-inset-top)); bottom: 10px; width: 330px; border-radius: 16px; overflow: hidden; animation-name: slide; }
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } }
+.game.wide .drawer.of-mine { right: auto; left: var(--l); animation-name: rise; }
+.game.wide .drawer.of-mine ~ .bar .hand { visibility: hidden; }
+.game.wide .drawer h2 { font-size: 22px; }
+.game.wide .drawer.of-chat, .game.wide .drawer.of-log { height: auto; }
+
 /* No room for words on the cards here: the pressed one tells below what it does. */
 .game.wide .pick-cards:not([data-n="1"]) .pick-card { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 5px; padding: 6px 3px; text-align: center; }
 .game.wide .pick-cards:not([data-n="1"]) .card-face { width: 60px; }
 .game.wide .pick-cards:not([data-n="1"]) b { font-size: 13px; }
 .game.wide .pick-cards:not([data-n="1"]) small { display: none; }
 .game.wide .picked-fx { display: block; margin: 6px 0 0; min-height: 38px; font-size: 14px; line-height: 1.35; }
-.game.wide .dawn-house { flex-basis: 120px; padding: 6px 8px 4px; }
-.game.wide .dawn-house h3 { font-size: 14px; gap: 5px; }
+.game.wide .dawn-house { flex-basis: 140px; padding: 6px 8px 4px; }
 .game.wide .mine-house, .game.wide .mine-card { width: 66px; }
-.game.wide .ask > .chat-peek { bottom: 12px; left: auto; right: 12px; translate: none; max-width: 320px; }
-.game.wide.asked .ask > .chat-peek { right: calc(100% + 10px); max-width: 190px; font-size: 14px; }
+/* It comes out of the button it belongs to; beside a question there is room only at its left. */
+.game.wide .ask > .chat-peek { top: 4px; bottom: auto; left: auto; right: calc(var(--corner) + 50px); translate: none; max-width: min(225px, 27vw); }
+.game.wide.asked .ask > .chat-peek { top: auto; bottom: 2px; right: calc(100% + 4px); max-width: 190px; font-size: 14px; }
+
 /* So low that the browser's own bars must be in the way: only what is needed to answer. */
 @media (max-height: 330px) {
-  .game.wide .sheet header { padding-top: 2px; }
+  .game.wide { --top: 49px; }
+  .game.wide .ask { bottom: 6px; }
+  .game.wide .sheet header { padding-top: 0; }
   .game.wide .sheet-note:not(.full) { display: none; }
   .game.wide .sheet:has(.dawn-houses) .sheet-note { display: block; white-space: nowrap; }
-  .game.wide .sheet-body { padding: 4px 12px 0; }
-  .game.wide .sheet-buttons { padding-top: 6px; }
-  .game.wide .sheet-buttons .btn { min-height: 42px; }
-  .game.wide .pick-cards:not([data-n="1"]) .pick-card { gap: 3px; padding: 5px 3px 4px; }
-  .game.wide .pick-cards:not([data-n="1"]) .card-face { width: 48px; }
-  .game.wide .picked-fx { margin-top: 4px; min-height: 34px; font-size: 13px; line-height: 1.3; }
-  .game.wide .tabs { gap: 0; }
+  .game.wide .sheet-body { padding: 2px 12px 0; }
+  .game.wide .sheet-buttons { padding: 5px 12px 8px; }
+  .game.wide .sheet-buttons .btn { min-height: 40px; padding: 6px 10px; }
+  .game.wide .pick-cards:not([data-n="1"]) .pick-card { gap: 2px; padding: 5px 3px 3px; }
+  .game.wide .pick-cards:not([data-n="1"]) .card-face { width: 44px; }
+  .game.wide .picked-fx { margin-top: 3px; min-height: 34px; font-size: 13px; line-height: 1.3; }
   .game.wide .sheet h2 { font-size: 20px; }
-  .game.wide .dawn-house h3 { font-size: 12.5px; }
-  .game.wide .dawn-house h3 .glyph { width: 17px; height: 17px; }
-  .game.wide .dawn-mine { font-size: 14px; }
+  .game.wide .dawn-mine { font-size: 13px; }
 }

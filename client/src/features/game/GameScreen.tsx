@@ -23,6 +23,7 @@ import type { Inset } from './table';
 import { TableSlot } from './TableSlot';
 import { Tabs, type Tab } from './Tabs';
 import { TopBar } from './TopBar';
+import { useNotch } from './useNotch';
 import { usePlayback } from './usePlayback';
 import { useSeenCards } from './useSeenCards';
 import { useSize } from './useSize';
@@ -39,7 +40,7 @@ const ROOMY = '(min-width: 1400px)';
 /** The game: the table fills the picture, everything to read or press floats at its edges. */
 export default function GameScreen({ state, at }: { state: StateMsg & { game: GameJ }; at: number }) {
   const { game, room, chat } = state, you = game.you;
-  const layout = useLayout(), prefs = usePrefs(), speed = speedOf(prefs.speed), { error } = useStore();
+  const layout = useLayout(), camera = useNotch(), prefs = usePrefs(), speed = speedOf(prefs.speed), { error } = useStore();
   const nameList = room.seats.map((s) => s.name).join('\n');
   const names = useMemo(() => nameList.split('\n'), [nameList]);
   const play = usePlayback(game);
@@ -114,7 +115,9 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
     // The line that tells the news needs its place; a question says it all itself, unless nothing moves and the night is told in words.
     const line = !asked || (speed === 0 && game.phase === 'night') ? 36 : 0;
     if (layout === 'tall') return { top: notch.height + 54 + line, left: 0, right: 0, bottom: asked ? ask.height : 0 };
-    return { top: notch.height + 40 + line, left: notch.width, right: asked && !fold?.folded ? ask.width : 0, bottom: 6 };
+    // Without a question the ring stands in the middle of the screen; nothing at the sides reaches it there.
+    const open = asked && !fold?.folded;
+    return { top: notch.height + 42 + line, left: open ? notch.width : 0, right: open ? ask.width : 0, bottom: 4 };
   }, [layout, side, ask, asked, fold, speed, game.phase, notch]);
 
   const sideTabs: Tab<SideTab>[] = [
@@ -127,7 +130,7 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
   const peek = <ChatPeek chat={chat} names={names} you={you} />;
 
   return (
-    <main className={`game ${layout}${layout === 'desk' ? (side ? ' talking' : '') : ` handheld${asked ? ' asked' : ''}`}`}>
+    <main className={`game ${layout}${layout === 'desk' ? (side ? ' talking' : '') : ` handheld${asked ? ' asked' : ''}${layout === 'wide' && camera ? ` camera-${camera}` : ''}`}`}>
       {/* The table keeps its place in the tree in every layout, so turning a phone does not build it anew. */}
       <div className="stage">
         <TableSlot names={names} game={game} picking={task?.type === 'target' && asking ? { from: task.from, chosen } : null} onPick={pick} onQueue={play.onQueue} speed={speed} tier={prefs.tier} inset={inset} handheld={layout !== 'desk'} />

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLang } from '../shared/i18n';
+import { Icon } from '../shared/Icon';
 import type { EventJ, GameJ, House } from '../shared/types';
 import { cardName } from '../shared/words';
 import { Camera, type Inset } from './camera';
@@ -165,7 +166,7 @@ export default function Table3D(props: TableProps) {
         })}
       </div>
       <div className="t3d-labels" ref={labelBox} aria-hidden="true" />
-      {touched && ready && <button type="button" className="t3d-reset" style={{ right: (props.inset?.right ?? 0) + 12, bottom: (props.inset?.bottom ?? 0) + 12 }} onClick={() => run.current?.reset()}>{W.reset}</button>}
+      {touched && ready && <button type="button" className="t3d-reset" style={{ right: (props.inset?.right ?? 0) + 12, bottom: (props.inset?.bottom ?? 0) + 12 }} aria-label={W.reset} onClick={() => run.current?.reset()}>{props.handheld ? <Icon id="back" /> : W.reset}</button>}
       {!ready && <div className="t3d-wait" aria-hidden="true"><span /></div>}
     </div>
   );

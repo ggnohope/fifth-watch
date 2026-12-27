@@ -39,7 +39,8 @@ export function Handheld({ prompt, askBox, game, dealing, drawer, setDrawer, dra
   const tabs: Tab<DrawerId>[] = [
     { id: 'players', icon: 'people', label: t('p.players') },
     { id: 'chat', icon: 'chat', label: t('p.chat'), badge: unread },
-    { id: 'log', icon: 'log', label: t('p.log') },
+    // Not the lines of the wide screens: beside the menu they would look like a second one.
+    { id: 'log', icon: 'scroll', label: t('p.log') },
   ];
   const toggle = (id: DrawerId) => setDrawer(drawer === id ? null : id);
   const title = drawer && (drawer === 'mine' ? t('p.mine') : tabs.find((x) => x.id === drawer)!.label);

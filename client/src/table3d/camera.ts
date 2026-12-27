@@ -62,8 +62,8 @@ export class Camera {
     // A sheet that asks something shows your own cards itself, so your side of the table may lie under it; the others stay large enough to tap.
     const { L, free: f, home: c } = this,
       desk = [L.seatP(0, -2.75, 0, 5.62), L.seatP(0, 2.42, 0, 5.62)],
-      // Held sideways a phone is so low that the desk may slip out below: its cards lie in the corner of the page as well.
-      P = f.y0 > SHEET ? [] : this.handheld && this.asp > 1 ? [L.seatP(0, 0, 0, 4.7)] : desk,
+      // Held sideways a phone is so low that the desk slips out below: you hold its cards in the corner of the page.
+      P = f.y0 > SHEET ? [] : this.handheld && this.asp > 1 ? [L.seatP(0, 0, 0, 4.15)] : desk,
       // On a phone the width decides how large the ring is, so it may touch both edges.
       brim = this.handheld ? 1.02 : 0.97;
     for (let i = 1; i < L.n; i++) P.push(L.seatP(i, 0, 1.9, 4), L.seatP(i, -0.7, 0, 4.15), L.seatP(i, 0.7, 0, 4.15));
