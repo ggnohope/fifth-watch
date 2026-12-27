@@ -182,11 +182,15 @@ class RoomTest {
         t.send(a, "t", "settings", "settings", Map.of("target", 10, "timer", 0));
         start();
         draft();
+        // The first watches may pass without anybody having a choice; four players hold too many cards for all of them to.
         Game g = t.room.game();
-        long silent = g.pending.stream().filter(Game.Task::idle).count();
-        t.pass(1200 + 1800 + 1200 + 2200 + 1200 + 2600 + 7000);
-        // Without a timer only those with a real choice are still waited for.
-        if (silent < g.pending.size() + silent) assertTrue(g.pending.stream().noneMatch(Game.Task::idle) || !"choose".equals(t.view(0).get("stage")));
+        for (int s = 0; s < 120 && (g.pending.isEmpty() || g.pending.stream().anyMatch(Game.Task::idle)); s++) t.pass(1000);
+        // Without a timer only those with a real choice are still waited for, and for as long as they like.
+        assertEquals("choose", t.view(0).get("stage"));
+        int waited = g.pending.size();
+        assertTrue(waited > 0 && g.pending.stream().noneMatch(Game.Task::idle));
+        t.pass(600_000);
+        assertEquals(waited, g.pending.size());
     }
 
     @Test
