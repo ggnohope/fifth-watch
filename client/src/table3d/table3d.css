@@ -1,0 +1,51 @@
+.t3d { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #0b0d12; isolation: isolate; }
+.t3d-view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -3px; }
+.t3d-view:active { cursor: grabbing; }
+.t3d-view:focus-visible { outline: 3px solid #fff; }
+
+/* Tags stand in one layer over the picture and let fingers through, except those that can be picked. */
+.t3d-tags, .t3d-labels { position: absolute; inset: 0; pointer-events: none; }
+.t3d-tag {
+  position: absolute; left: 0; top: 0; margin: 0; border: 0; display: flex; align-items: center; gap: 6px; max-width: 260px;
+  padding: 3px 9px; border-radius: 6px; background: #0b0d12b8; color: #fff; font: 600 13px/1.45 "Be Vietnam Pro", system-ui, sans-serif; white-space: nowrap; will-change: transform;
+}
+.t3d-tag b { flex: none; max-width: 120px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.t3d-tag em { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: normal; font-weight: 400; opacity: .9; }
+.t3d-seat.turn .t3d-tag, .t3d-tag.turn { background: #c92c12; z-index: 1; }
+.t3d-seat.next .t3d-tag, .t3d-tag.next { box-shadow: inset 0 0 0 1.5px #fff; }
+.t3d-seat.dead .t3d-tag, .t3d-tag.dead { background: #0b0d1290; color: #ffffffb8; }
+.t3d-seat.dead b { text-decoration: line-through; }
+.t3d-tag i {
+  font-style: normal; display: inline-flex; align-items: center; gap: 3px; margin-right: -4px; padding: 0 6px 0 4px; border-radius: 5px;
+  background: #f0a93a; color: #14100a;
+}
+.t3d-tag i svg { width: 15px; height: 15px; fill: currentColor; }
+.t3d-tag i.viper, .t3d-tag.viper { background: #3fc0a4; color: #06130f; }
+.t3d-tag i.stray, .t3d-tag.stray { background: #c3c7ce; color: #14161a; }
+.t3d-tag.moth { background: #f0a93a; color: #14100a; }
+/* Only you know this one. */
+.t3d-tag i.secret, .t3d-tag.secret { background: #0b0d12; color: #f0a93a; outline: 1.5px dashed currentColor; outline-offset: -1px; }
+.t3d-tag i.secret.viper { color: #5fd8bd; }
+.t3d-tag i.secret.stray { color: #dfe2e8; }
+
+/* Somebody you may pick: a white ring round the figure, and his tag is a button. */
+.t3d-ring { position: absolute; left: 0; top: 0; border-radius: 50%; box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px #0b0d1299, inset 0 0 0 2.5px #0b0d1266; animation: t3d-call 1.5s ease-in-out infinite; }
+.t3d-seat.chosen .t3d-ring { box-shadow: 0 0 0 5px #c92c12, 0 0 0 7px #fff; animation: none; }
+.t3d-seat.aim button.t3d-tag { pointer-events: auto; cursor: pointer; min-height: 36px; padding: 4px 13px; background: #fff; color: #15161a; box-shadow: 0 1px 8px #0009; z-index: 2; }
+button.t3d-tag::after { content: ""; position: absolute; inset: -5px; } /* a little more to hit */
+.t3d-seat.aim.chosen button.t3d-tag { background: #c92c12; color: #fff; }
+button.t3d-tag:focus-visible, .t3d-reset:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px #0b0d12; }
+@keyframes t3d-call { 50% { opacity: .45; } }
+
+.t3d-reset { position: absolute; border: 0; border-radius: 8px; min-height: 40px; padding: 0 14px; background: #0b0d12d9; color: #fff; font: 600 14px/1.1 "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; }
+.t3d-wait { position: absolute; inset: 0; display: grid; place-items: center; }
+.t3d-wait span { width: 54px; height: 54px; border-radius: 50%; border: 5px solid #ffffff2e; border-top-color: #fff; animation: t3d-turn 1.1s linear infinite; }
+@keyframes t3d-turn { to { transform: rotate(1turn); } }
+
+@media (max-width: 700px) {
+  .t3d-tag { font-size: 12px; padding: 1px 6px; max-width: 170px; }
+  .t3d-tag b { max-width: 84px; }
+  .t3d-seat.aim button.t3d-tag { padding: 4px 10px; }
+  .t3d-seat:not(.turn):not(.dead) .t3d-tag em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .t3d-ring, .t3d-wait span { animation: none; } }

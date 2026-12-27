@@ -1,0 +1,20 @@
+.rules-page { max-width: 880px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.rules-page h1 { margin: 8px 0 0; font: 400 clamp(48px, 8vw, 76px) / 1 var(--show); }
+.rules-text h2 { margin: 40px 0 10px; font: 400 32px / 1.15 var(--show); }
+.rules-text h3 { margin: 26px 0 8px; font: 600 18px / 1.35 var(--body); }
+.rules-text h3 small { margin-left: 6px; font-weight: 400; font-size: 15px; color: var(--moon); }
+.rules-text p { max-width: 68ch; margin: 0 0 10px; }
+.rules-text ol { max-width: 68ch; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.rules-text ol li { counter-increment: step; position: relative; padding: 0 0 10px 38px; }
+.rules-text ol li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 26px; text-align: center; font: 400 26px / 1.2 var(--show); color: var(--moon); }
+.rules-houses { display: flex; gap: 26px; align-items: center; }
+.rules-houses div { flex: none; display: grid; grid-template-columns: repeat(3, 96px); gap: 10px; }
+.rules-cards { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px 26px; }
+.rules-cards li { display: flex; gap: 16px; align-items: center; }
+.rules-cards .card-face { flex: none; width: 84px; }
+.rules-cards b { display: block; font-size: 17px; }
+.rules-cards small { display: block; font-size: 14px; color: var(--moon); }
+@media (max-width: 680px) {
+  .rules-houses { display: block; }
+  .rules-houses div { grid-template-columns: repeat(3, minmax(0, 96px)); margin-bottom: 14px; }
+}

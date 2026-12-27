@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- The 3D table alone, playing recorded games: npm run dev, then /table.html?n=7. Not part of the build. -->
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fifth Watch: table</title>
+    <style>
+      html, body { height: 100%; margin: 0; background: #0b0d12; color: #fff; font: 14px/1.4 system-ui, sans-serif; }
+      body { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+      #root { min-height: 0; }
+      #bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 10px; }
+      #bar button, #bar select { font: inherit; min-height: 32px; }
+      #bar output { opacity: .8; }
+      .bare #bar { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="bar"></div>
+    <script type="module" src="/src/table3d/dev.ts"></script>
+  </body>
+</html>
