@@ -28,8 +28,8 @@
 .handheld .secret-note { gap: 9px; padding: 4px 13px 4px 7px; border-radius: 10px; font-size: 14.5px; line-height: 1.25; }
 .handheld .secret-note .card-face { width: 27px; }
 .handheld .secret-note small { font-size: 12px; }
-/* Somebody at the far side is to be tapped: the finger goes through. */
-.handheld.asked .secret-note { pointer-events: none; }
+/* While somebody at the far side is to be tapped, the finger goes through; otherwise a tap takes it away. */
+.handheld:has(.sheet .names) .secret-note { pointer-events: none; }
 
 /* ---------------------------------------------------------------- the bar */
 .handheld .bar { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; display: flex; height: calc(var(--bar) + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom) 0; background: #101218; box-shadow: 0 -1px 0 var(--line); }
@@ -175,6 +175,8 @@
 .game.wide.asked .hand-cards > span { width: 38px; }
 .game.wide .t3d-reset { margin: 0 calc(var(--corner) - 12px) 8px 0; }
 
+/* On the smallest phones somebody may stand behind your cards. */
+@media (max-width: 739px) { .game.wide:has(.sheet .names) .hand { display: none; } }
 /* As wide as it is and as far as it stands from the edge: all that is taken from the table. */
 .game.wide .ask { right: 0; top: calc(var(--top) + env(safe-area-inset-top)); bottom: 10px; width: calc(var(--ask) + var(--r) + 8px); padding-right: var(--r); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; pointer-events: none; }
 .game.wide .sheet { width: var(--ask); max-height: 100%; border-radius: 16px; pointer-events: auto; }

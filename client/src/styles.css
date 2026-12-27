@@ -83,12 +83,14 @@ select option { background: var(--soot); }
 .house-tag.secret.viper { color: var(--viper-lit); }
 
 /* ---------------------------------------------------------------- dialogs and notices */
-.dialog { width: min(520px, 100vw - 24px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--glass-solid); color: var(--snow); }
+.dialog { width: min(520px, 100vw - 24px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--glass-solid); color: var(--snow); /* also when it was opened from something that lets fingers through */ pointer-events: auto; }
 .dialog.wide { width: min(860px, 100vw - 24px); }
 .dialog::backdrop { background: #06070bb3; }
 .dialog-box { display: flex; flex-direction: column; max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 .dialog-head { display: flex; align-items: center; gap: 12px; padding: 12px 10px 8px 24px; }
 .dialog-head h2 { flex: 1; margin: 0; font: 400 32px / 1.1 var(--show); }
+/* A dialog gives its first button the focus. Opened by a finger that needs no ring. */
+@media (hover: none) and (pointer: coarse) { .dialog-head .btn-icon:focus-visible { outline: none; } }
 .dialog-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 24px; }
 .dialog-body > p { margin: 0 0 18px; }
 

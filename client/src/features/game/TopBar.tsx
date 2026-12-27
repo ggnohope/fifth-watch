@@ -14,12 +14,8 @@ export function TopBar({ round, target, players, over, compact }: { round: numbe
   const close = () => setOpen(null);
   const ways = [['rules', 'book', t('rules.quick')], ['prefs', 'sliders', t('ui.settings')], ['leave', 'door', t('ui.leave')]] as const;
   const go = (id: Exclude<Open, null>) => (id === 'leave' && over ? leaveRoom() : setOpen(id));
-  return (
-    <header className="topbar">
-      <p><b>{t('p.round', { n: round })}</b><small>{t(compact ? 'p.goal' : 'p.target', { n: target })}</small></p>
-      {compact
-        ? <button type="button" className="btn-icon" aria-label={t('p.menu')} onClick={() => setOpen('menu')}><Icon id="more" /></button>
-        : ways.map(([id, icon, label]) => <button key={id} type="button" className="btn-icon" aria-label={label} title={label} onClick={() => go(id)}><Icon id={icon} /></button>)}
+  const dialogs = (
+    <>
       {open === 'menu' && (
         <Dialog title={t('p.round', { n: round })} onClose={close} className="menu">
           <p>{t('p.target', { n: target })}</p>
@@ -34,6 +30,19 @@ export function TopBar({ round, target, players, over, compact }: { round: numbe
           <div className="buttons"><button type="button" className="btn" onClick={close}>{t('ui.stay')}</button><button type="button" className="btn ghost" onClick={leaveRoom}>{t('ui.leave')}</button></div>
         </Dialog>
       )}
-    </header>
+    </>
+  );
+  return (
+    <>
+      <header className="topbar">
+        <p><b>{t('p.round', { n: round })}</b><small>{t(compact ? 'p.goal' : 'p.target', { n: target })}</small></p>
+        {compact
+          ? <button type="button" className="btn-icon" aria-label={t('p.menu')} onClick={() => setOpen('menu')}><Icon id="more" /></button>
+          : ways.map(([id, icon, label]) => <button key={id} type="button" className="btn-icon" aria-label={label} title={label} onClick={() => go(id)}><Icon id={icon} /></button>)}
+        {!compact && dialogs}
+      </header>
+      {/* On phones the bar lets fingers through to the table, and what stands inside it would do the same. */}
+      {compact && dialogs}
+    </>
   );
 }
