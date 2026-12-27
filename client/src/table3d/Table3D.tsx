@@ -35,6 +35,8 @@ export interface TableProps {
   tier: 'auto' | TierId;
   /** How much of the picture's edges is covered by panels, in px. */
   inset?: Inset;
+  /** A phone: the table has the screen to itself, and may be shown larger than between the panels of a wide window. */
+  handheld?: boolean;
 }
 
 /** With a table that takes longer than this to set, the game goes on without waiting for it. */
@@ -122,7 +124,7 @@ export default function Table3D(props: TableProps) {
 
   useEffect(() => run.current?.level(tier), [tier]);
   useEffect(() => run.current?.take(props.game), [props.game]);
-  useEffect(() => run.current?.measure(), [props.inset?.top, props.inset?.right, props.inset?.bottom, props.inset?.left]);
+  useEffect(() => run.current?.measure(), [props.inset?.top, props.inset?.right, props.inset?.bottom, props.inset?.left, props.handheld]);
   useEffect(() => { if (!props.speed) run.current?.take(now.current.game); }, [props.speed]);
   // New words or rings change the size of tags.
   useEffect(() => run.current?.retag(), [told, props.picking, props.names, props.game]);
@@ -241,7 +243,7 @@ class Running {
   retag() { this.stale = true; this.wake(); }
   measure() {
     const { clientWidth: w, clientHeight: h } = this.box;
-    if (w && h) this.table.open = this.camera.frame(w, h, this.props.current.inset ?? {}, 26);
+    if (w && h) this.table.open = this.camera.frame(w, h, this.props.current.inset ?? {}, 26, this.props.current.handheld);
     this.wake();
   }
   private wake() { this.dirty = 40; }

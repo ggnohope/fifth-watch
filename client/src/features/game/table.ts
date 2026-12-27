@@ -17,5 +17,7 @@ export interface TableProps {
   tier: Tier;
   /** How much of the picture's edges is covered by panels, in px. */
   inset?: Inset;
+  /** A phone: the table has the screen to itself, and may be shown larger than between the panels of a wide window. */
+  handheld?: boolean;
 }
 export interface Inset { top: number; right: number; bottom: number; left: number }

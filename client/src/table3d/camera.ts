@@ -27,6 +27,7 @@ export class Camera {
   private fitGoal = this.fit;
   private free = { x0: -1, x1: 1, y0: -1, y1: 1 };
   private asp = 1.6;
+  private handheld = false;
   /** How far the camera looks down in a wide window, in degrees. */
   private usual: number;
   touched = false;
@@ -40,7 +41,7 @@ export class Camera {
   }
 
   /** The size of the picture on the page, and the edges that are covered. Gives the part of its width that stays free. */
-  frame(w: number, h: number, inset: Inset, tagRoom: number): number {
+  frame(w: number, h: number, inset: Inset, tagRoom: number, handheld = false): number {
     const { top = 0, right = 0, bottom = 0, left = 0 } = inset;
     this.asp = w / Math.max(1, h);
     const f = { x0: -1 + (2 * left) / w, x1: 1 - (2 * right) / w, y0: -1 + (2 * bottom) / h, y1: 1 - (2 * (top + tagRoom)) / h };
@@ -48,9 +49,10 @@ export class Camera {
     if (f.x1 - f.x0 < 0.5) [f.x0, f.x1] = [-1, 1];
     if (f.y1 - f.y0 < 0.5) [f.y0, f.y1] = [-1, 1];
     this.free = f;
+    this.handheld = handheld;
     // In a tall window the ring is as small as the width makes it, so look at it from higher up: it fills the height and its cards are easier to read.
     const wide = (this.asp * (f.x1 - f.x0)) / (f.y1 - f.y0),
-      pitch = this.usual + 15 * clamp((1.5 - wide) / 0.6);
+      pitch = this.usual + 15 * clamp((1.5 - wide) / 0.6) + (handheld ? 9 * clamp((0.9 - wide) / 0.25) : 0);
     this.home = { ...this.home, pitch };
     if (!this.touched) this.goal = { ...this.goal, pitch };
     this.settleFit();
@@ -59,7 +61,11 @@ export class Camera {
   private settleFit() {
     // A sheet that asks something shows your own cards itself, so your side of the table may lie under it; the others stay large enough to tap.
     const { L, free: f, home: c } = this,
-      P = f.y0 > SHEET ? [] : [L.seatP(0, -2.75, 0, 5.62), L.seatP(0, 2.42, 0, 5.62)];
+      desk = [L.seatP(0, -2.75, 0, 5.62), L.seatP(0, 2.42, 0, 5.62)],
+      // Held sideways a phone is so low that the desk may slip out below: its cards lie in the corner of the page as well.
+      P = f.y0 > SHEET ? [] : this.handheld && this.asp > 1 ? [L.seatP(0, 0, 0, 4.7)] : desk,
+      // On a phone the width decides how large the ring is, so it may touch both edges.
+      brim = this.handheld ? 1.02 : 0.97;
     for (let i = 1; i < L.n; i++) P.push(L.seatP(i, 0, 1.9, 4), L.seatP(i, -0.7, 0, 4.15), L.seatP(i, 0.7, 0, 4.15));
     let lo = 0.4,
       hi = 6,
@@ -74,7 +80,7 @@ export class Camera {
         x0 = Math.min(x0, q[0] / q[3]); x1 = Math.max(x1, q[0] / q[3]);
         y0 = Math.min(y0, q[1] / q[3]); y1 = Math.max(y1, q[1] / q[3]);
       }
-      if (!behind && x1 - x0 < (f.x1 - f.x0) * 0.97 && y1 - y0 < (f.y1 - f.y0) * 0.98) {
+      if (!behind && x1 - x0 < (f.x1 - f.x0) * brim && y1 - y0 < (f.y1 - f.y0) * 0.98) {
         hi = k;
         shift = [(x0 + x1 - f.x0 - f.x1) / 2, (y0 + y1 - f.y0 - f.y1) / 2];
       } else lo = k;

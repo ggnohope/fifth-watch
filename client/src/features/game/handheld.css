@@ -1,0 +1,195 @@
+/* Phones and upright tablets. The table has the screen; one narrow bar stands at its edge, everything else comes when
+   it is asked for and lies over the picture. No blur here: it would be worked out anew for every picture of the table. */
+.handheld { --bar: 60px; --cover: #101218; --edge: 0 -10px 30px #0007; }
+.notch { position: absolute; visibility: hidden; width: env(safe-area-inset-left); height: env(safe-area-inset-top); }
+.handheld .stage { inset: 0 0 calc(var(--bar) + env(safe-area-inset-bottom)) 0; }
+
+/* ---------------------------------------------------------------- top */
+.handheld .topbar { position: absolute; z-index: 6; top: env(safe-area-inset-top); left: 0; right: 0; height: 48px; padding: 0 2px 0 12px; pointer-events: none; }
+.handheld .topbar .btn-icon { pointer-events: auto; }
+.handheld .topbar p { line-height: 1.2; text-shadow: 0 1px 4px #000; }
+.handheld .topbar p b { font-size: 15px; }
+.handheld .topbar small { font-size: 12px; }
+.menu { width: min(340px, 100vw - 24px); }
+.menu .dialog-body > p { margin: 0 0 8px; color: var(--moon); }
+.menu ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.menu li button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 0 16px; border: 0; border-radius: 10px; background: #ffffff1f; font-weight: 600; text-align: left; }
+
+.handheld .hud { top: calc(4px + env(safe-area-inset-top)); gap: 6px; }
+.handheld .watches { height: 40px; gap: 4px; }
+.handheld .watches li { width: 25px; height: 25px; } .handheld .watches .now { width: 38px; height: 38px; }
+.handheld .watches svg { width: 14px; height: 14px; } .handheld .watches .now svg { width: 23px; height: 23px; }
+.handheld .caption { min-height: 32px; padding: 3px 4px 3px 13px; font-size: 14.5px; }
+.handheld .caption p { padding-right: 9px; line-height: 1.35; }
+/* The question itself says what is asked. */
+.handheld.asked .caption { display: none; }
+.handheld .recap { padding: 5px 12px; font-size: 13px; line-height: 1.4; background: #0b0d12b8; }
+.handheld .recap li:nth-last-child(n + 3) { display: none; }
+.handheld .secret-note { gap: 9px; padding: 4px 13px 4px 7px; border-radius: 10px; font-size: 14.5px; line-height: 1.25; }
+.handheld .secret-note .card-face { width: 27px; }
+.handheld .secret-note small { font-size: 12px; }
+/* Somebody at the far side is to be tapped: the finger goes through. */
+.handheld.asked .secret-note { pointer-events: none; }
+
+/* ---------------------------------------------------------------- the bar */
+.handheld .bar { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; display: flex; height: calc(var(--bar) + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom) 0; background: #101218; box-shadow: 0 -1px 0 var(--line); }
+.hand { flex: 1 1 auto; display: flex; align-items: center; gap: 9px; padding: 0 4px 0 10px; border: 0; background: none; text-align: left; }
+.hand-cards { display: flex; }
+.hand-cards .card-face { flex: none; width: 34px; filter: none; }
+.hand-cards .card-face + .card-face { margin-left: 4px; box-shadow: 0 0 0 1px #101218; border-radius: 3px; }
+/* From four pictures on they lie over each other, like cards held in a hand. */
+.hand-cards:has(> :nth-child(4)) .card-face + .card-face { margin-left: -9px; }
+.hand-words { display: grid; line-height: 1.25; white-space: nowrap; }
+.hand-words b { font-size: 14px; font-weight: 600; }
+.hand-words small { font-size: 12px; color: var(--moon); }
+.hand[aria-expanded=true] { box-shadow: inset 0 3px 0 var(--snow); }
+.handheld .tabs { flex: 0 0 auto; }
+.handheld .tabs button { flex: none; width: 67px; min-height: 0; align-content: center; padding: 4px 0; font-size: 11px; }
+@media (max-width: 389px) {
+  .handheld .tabs button { width: 63px; }
+  .hand-cards:has(> :nth-child(3)) .card-face { width: 31px; }
+  .hand-cards:has(> :nth-child(3)) .card-face + .card-face { margin-left: -5px; }
+}
+
+/* ---------------------------------------------------------------- the question */
+.handheld .ask { position: absolute; z-index: 7; }
+.handheld .ask.behind { visibility: hidden; }
+/* The line at the top says that we wait; this one is for those who listen. */
+.handheld .sent { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.handheld .sheet { min-height: 0; background: var(--cover); backdrop-filter: none; box-shadow: var(--edge); }
+.handheld .sheet header { flex-wrap: wrap; gap: 0 4px; padding: 6px 4px 0 16px; touch-action: none; }
+.handheld .sheet h2 { font-size: 25px; text-wrap: balance; }
+.handheld .sheet header .icon { transition: rotate .2s; }
+.handheld .sheet-note { padding-right: 12px; margin: 0; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.handheld .sheet-note.full { white-space: normal; }
+/* The rings on the table say it. */
+.handheld .sheet:has(.names) .sheet-note { display: none; }
+.handheld .sheet-body { padding: 8px 12px 2px; }
+.handheld .sheet-buttons { padding: 8px 12px 10px; }
+.handheld .sheet-buttons .btn { min-height: 46px; font-size: 16px; }
+/* Folded down: only its title is left, and that brings it back. */
+.handheld .sheet.folded > :not(header), .handheld .folded .sheet-note { display: none; }
+.handheld .sheet.folded header { padding-bottom: 6px; cursor: pointer; }
+.handheld .sheet.folded h2 { font-size: 21px; }
+.handheld .sheet.folded header .icon { rotate: 180deg; }
+
+.handheld .pick-card { padding: 7px; }
+.handheld .pick-cards[data-n="1"] .pick-card { grid-template-columns: 44px minmax(0, 1fr); }
+.handheld .sheet-card { gap: 12px; font-size: 14.5px; line-height: 1.35; }
+.handheld .sheet-card .card-face, .handheld .sheet-card .pebble-face { width: 44px; }
+.handheld .sheet-card.big .card-face { width: 60px; }
+/* Everybody can be tapped on the table; this row is for who would rather tap a name. */
+.handheld .names { flex-wrap: nowrap; margin: 9px -12px 0; padding: 0 12px 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.handheld .names::-webkit-scrollbar { display: none; }
+.handheld .name { flex: none; padding: 6px 13px; }
+
+.handheld .sheet:has(.dawn-houses) .sheet-note { white-space: normal; }
+.handheld .dawn-houses { gap: 7px; }
+.handheld .dawn-house { padding: 6px 9px 4px; }
+.handheld .dawn-house h3 { font-size: 15px; }
+.handheld .dawn-house h3 .glyph { width: 21px; height: 21px; }
+.handheld .dawn-name small { display: block; }
+/* Narrow columns: the pebble keeps its own place. */
+.handheld .dawn-house li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 6px; min-height: 30px; }
+.handheld .dawn-house .dawn-rank { grid-area: 1 / 1 / 3 / 2; margin: 0; justify-self: center; font-size: 22px; }
+.handheld .dawn-house .deciding .dawn-rank { width: 27px; height: 27px; }
+.handheld .dawn-house .dawn-name { grid-area: 1 / 2; }
+.handheld .dawn-house .pebble-face { grid-area: 1 / 3 / 3 / 4; }
+/* A line through the name says it; the word stays for those who listen. */
+.handheld .dawn-name .dawn-dead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.handheld .dawn-mine .pebble-face { width: 34px; }
+
+/* ---------------------------------------------------------------- what there is to read */
+.drawer-shade { position: absolute; z-index: 7; inset: 0; padding: 0; border: 0; background: none; cursor: default; -webkit-tap-highlight-color: transparent; }
+.drawer-shade:focus-visible { outline-offset: -4px; }
+.drawer { position: absolute; z-index: 8; display: flex; flex-direction: column; background: var(--cover); box-shadow: var(--edge); animation: rise .22s ease-out; }
+.drawer > header { flex: none; display: flex; align-items: center; gap: 8px; padding: 4px 4px 0 16px; touch-action: none; }
+.drawer > header h2 { flex: 1; margin: 0; font: 400 25px / 1.2 var(--show); white-space: nowrap; }
+.drawer-back { flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: var(--red-deep); color: #fff; font-weight: 600; font-size: 14px; }
+.drawer-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+.drawer.of-chat, .drawer.of-log { height: 56%; }
+.of-chat .drawer-body, .of-log .drawer-body { flex: 1; overflow: hidden; }
+.drawer .chat ol, .drawer .log ol { padding-top: 6px; }
+.drawer .mine + .notes { border-top: 1px solid var(--line); }
+.drawer .phrases { max-height: 78%; }
+.drawer .phrase-list button { min-height: 44px; }
+.drawer .players { padding-top: 0; }
+.drawer .player { min-height: 46px; }
+.drawer .player-pebbles { flex: none; display: flex; padding-left: 6px; }
+.drawer .player-pebbles .pebble-face { display: block; width: 20px; margin-left: -6px; }
+.drawer .guess { width: 44px; height: 44px; }
+.handheld .ask > .chat-peek { z-index: 6; bottom: calc(100% + 10px); font-size: 14.5px; pointer-events: none; }
+
+/* ---------------------------------------------------------------- held upright */
+.tall .ask { left: 0; right: 0; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.tall .sheet { max-height: calc(66dvh - var(--bar)); border-radius: 18px 18px 0 0; }
+/* The result of a round is there to be read. */
+.tall .sheet:has(.dawn-houses) { max-height: calc(76dvh - var(--bar)); }
+.tall .drawer { left: 0; right: 0; bottom: calc(var(--bar) + env(safe-area-inset-bottom)); max-height: 66%; border-radius: 18px 18px 0 0; }
+.tall .pick-cards[data-n="3"] .pick-card { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; gap: 5px; padding: 7px 5px; text-align: center; }
+.tall .pick-cards[data-n="3"] .card-face { width: 58px; }
+.tall .pick-cards[data-n="3"] b { font-size: 14.5px; }
+.tall .pick-cards[data-n="3"] small { font-size: 12px; }
+.tall .pick-cards[data-n="2"] .pick-card { grid-template-columns: 50px minmax(0, 1fr); gap: 9px; font-size: 15px; }
+.tall .pick-cards[data-n="2"] small { font-size: 12.5px; }
+@media (min-width: 640px) {
+  .tall .ask, .tall .drawer { left: 50%; right: auto; width: 620px; margin-left: -310px; }
+}
+
+/* ---------------------------------------------------------------- held sideways: the bar stands at the right, your cards lie in the corner */
+.game.wide { --bar: 64px; --ask: 284px; --edge: -10px 0 30px #0007; }
+.game.wide .stage { inset: 0 calc(var(--bar) + env(safe-area-inset-right)) 0 0; }
+.game.wide .topbar { right: auto; height: 42px; padding-left: calc(12px + env(safe-area-inset-left)); }
+.game.wide .topbar p { flex: none; margin-right: 4px; }
+.game.wide .hud { top: calc(3px + env(safe-area-inset-top)); left: calc(118px + env(safe-area-inset-left)); right: 118px; gap: 3px; }
+.game.wide.asked:has(.sheet:not(.folded)) .hud { right: var(--ask); }
+.game.wide .watches { height: 36px; } .game.wide .watches .now { width: 34px; height: 34px; }
+.game.wide .caption { min-height: 28px; font-size: 14px; }
+.game.wide .bar { left: auto; top: 0; width: calc(var(--bar) + env(safe-area-inset-right)); height: auto; padding: 0 env(safe-area-inset-right) 0 0; box-shadow: -1px 0 0 var(--line); }
+.game.wide .tabs { flex: 1; flex-direction: column; justify-content: center; gap: 6px; }
+.game.wide .tabs button { width: auto; height: 62px; font-size: 11px; }
+.game.wide .tabs button[aria-pressed=true] { box-shadow: inset 3px 0 0 var(--snow); }
+.game.wide .hand { position: fixed; left: calc(8px + env(safe-area-inset-left)); bottom: calc(8px + env(safe-area-inset-bottom)); padding: 6px 12px 6px 7px; border-radius: 12px; background: #0b0d12b8; }
+.game.wide .hand[aria-expanded=true] { box-shadow: inset 0 0 0 2px var(--snow); }
+/* While you pick somebody the corner is needed: only the cards stay. */
+.game.wide.asked .hand { padding-right: 7px; }
+.game.wide.asked .hand-words { display: none; }
+.game.wide .ask, .game.wide .drawer { right: calc(var(--bar) + env(safe-area-inset-right)); top: 0; bottom: 0; width: var(--ask); }
+.game.wide .ask { display: flex; flex-direction: column; justify-content: flex-end; pointer-events: none; }
+.game.wide .sheet { pointer-events: auto; }
+.game.wide .sheet { max-height: 100%; border-radius: 16px 0 0 0; }
+.game.wide .drawer > header { padding-left: 14px; }
+.game.wide .drawer h2 { font-size: 21px; }
+.game.wide .drawer-back { padding: 0 10px; font-size: 13px; }
+.game.wide .drawer.of-chat, .game.wide .drawer.of-log { height: auto; }
+/* Clear of the line at the lower edge by which a phone is stroked from app to app. */
+.game.wide .sheet:not(.folded), .game.wide .drawer { padding-bottom: calc(env(safe-area-inset-bottom) * .6); }
+.game.wide .sheet h2 { font-size: 22px; }
+/* No room for words on the cards here: the pressed one tells below what it does. */
+.game.wide .pick-cards:not([data-n="1"]) .pick-card { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 5px; padding: 6px 3px; text-align: center; }
+.game.wide .pick-cards:not([data-n="1"]) .card-face { width: 60px; }
+.game.wide .pick-cards:not([data-n="1"]) b { font-size: 13px; }
+.game.wide .pick-cards:not([data-n="1"]) small { display: none; }
+.game.wide .picked-fx { display: block; margin: 6px 0 0; min-height: 38px; font-size: 14px; line-height: 1.35; }
+.game.wide .dawn-house { flex-basis: 120px; padding: 6px 8px 4px; }
+.game.wide .dawn-house h3 { font-size: 14px; gap: 5px; }
+.game.wide .mine-house, .game.wide .mine-card { width: 66px; }
+.game.wide .ask > .chat-peek { bottom: 12px; left: auto; right: 12px; translate: none; max-width: 320px; }
+.game.wide.asked .ask > .chat-peek { right: calc(100% + 10px); max-width: 190px; font-size: 14px; }
+/* So low that the browser's own bars must be in the way: only what is needed to answer. */
+@media (max-height: 330px) {
+  .game.wide .sheet header { padding-top: 2px; }
+  .game.wide .sheet-note:not(.full) { display: none; }
+  .game.wide .sheet:has(.dawn-houses) .sheet-note { display: block; white-space: nowrap; }
+  .game.wide .sheet-body { padding: 4px 12px 0; }
+  .game.wide .sheet-buttons { padding-top: 6px; }
+  .game.wide .sheet-buttons .btn { min-height: 42px; }
+  .game.wide .pick-cards:not([data-n="1"]) .pick-card { gap: 3px; padding: 5px 3px 4px; }
+  .game.wide .pick-cards:not([data-n="1"]) .card-face { width: 48px; }
+  .game.wide .picked-fx { margin-top: 4px; min-height: 34px; font-size: 13px; line-height: 1.3; }
+  .game.wide .tabs { gap: 0; }
+  .game.wide .sheet h2 { font-size: 20px; }
+  .game.wide .dawn-house h3 { font-size: 12.5px; }
+  .game.wide .dawn-house h3 .glyph { width: 17px; height: 17px; }
+  .game.wide .dawn-mine { font-size: 14px; }
+}

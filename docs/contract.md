@@ -121,6 +121,7 @@ export interface TableProps {
   speed: number;                   // 1 normal, 2 fast; 0 = no animation (reduced motion)
   tier: 'auto' | 'high' | 'mid' | 'low';
   inset?: { top?: number; right?: number; bottom?: number; left?: number };  // px covered by panels: the table stands in what is left
+  handheld?: boolean;  // a phone: the table has the whole screen, seen from higher up when that is tall, and its ring may touch both edges
 }
 export default function Table3D(props: TableProps): JSX.Element;   // fills its parent; name tags are real buttons while picking
 export function cardImage(id: CardId | 'back'): string;            // data URL, for the action sheet, chat and log

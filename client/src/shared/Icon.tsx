@@ -15,6 +15,8 @@ const PATHS = {
   copy: 'M9 9h10v11H9ZM5.5 15H5V4h10v1.5',
   send: 'M4 12 20 5l-5 15-3.6-6.4ZM11.4 13.6 20 5',
   fold: 'M9 5l7 7-7 7',
+  down: 'M5 9l7 7 7-7',
+  more: 'M5 7h14M5 12h14M5 17h14',
 } as const;
 export type IconId = keyof typeof PATHS;
 
