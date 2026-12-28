@@ -53,6 +53,8 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
   const [sent, setSent] = useState('');
   const chosen = picked.key === taskKey ? picked.seats : [];
   const asking = !!task && sent !== taskKey;
+  /** The answer is on its way: for this moment the state still holds the old question. */
+  const answered = !!task && !asking;
   useEffect(() => {
     if (!sent) return;
     const id = setTimeout(() => setSent(''), RETRY_MS);
@@ -130,7 +132,7 @@ export default function GameScreen({ state, at }: { state: StateMsg & { game: Ga
   const peek = <ChatPeek chat={chat} names={names} you={you} />;
 
   return (
-    <main className={`game ${layout}${layout === 'desk' ? (side ? ' talking' : '') : ` handheld${asked ? ' asked' : ''}${layout === 'wide' && camera ? ` camera-${camera}` : ''}`}`}>
+    <main className={`game ${layout}${layout === 'desk' ? (side ? ' talking' : '') : ` handheld${asked ? ' asked' : ''}${answered ? ' answered' : ''}${layout === 'wide' && camera ? ` camera-${camera}` : ''}`}`}>
       {/* The table keeps its place in the tree in every layout, so turning a phone does not build it anew. */}
       <div className="stage">
         <TableSlot names={names} game={game} picking={task?.type === 'target' && asking ? { from: task.from, chosen } : null} onPick={pick} onQueue={play.onQueue} speed={speed} tier={prefs.tier} inset={inset} handheld={layout !== 'desk'} />

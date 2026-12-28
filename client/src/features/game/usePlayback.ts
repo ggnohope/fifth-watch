@@ -22,21 +22,23 @@ export interface Playback {
 /** Keeps the panels in step with the table, which plays the news one event after the other. */
 export function usePlayback(game: GameJ): Playback {
   // Busy until the table has loaded and says otherwise.
-  const [queue, setQueue] = useState<{ busy: boolean; now: EventJ | null }>({ busy: true, now: null });
+  // quiet: it plays something that has no beat (the card you keep moves to your hand). That alone hides no prompt,
+  // but news behind it is still to come: until then the next question must not show, or it would flash up and go again.
+  const [queue, setQueue] = useState<{ busy: boolean; quiet: boolean; now: EventJ | null }>({ busy: true, quiet: false, now: null });
   const [shown, setShown] = useState(game);
   // Events without a scene of their own (somebody kept a card) must not make prompts flicker.
   const behind = game.log.some((e) => e.seq > lastSeq(shown) && beatOf(e) > 0);
 
   useEffect(() => {
-    if (queue.busy) return;
+    if (queue.busy || queue.quiet) return;
     if (!behind) { setShown(game); return; }
     const id = setTimeout(() => setShown(game), START_MS);
     return () => clearTimeout(id);
-  }, [game, behind, queue.busy]);
+  }, [game, behind, queue.busy, queue.quiet]);
 
   const onQueue = useCallback((busy: boolean, now: EventJ | null) => {
-    if (now && beatOf(now) === 0) return;
-    setQueue((q) => (q.busy === busy && q.now?.seq === now?.seq ? q : { busy, now: busy ? now : null }));
+    if (busy && now && beatOf(now) === 0) { setQueue((q) => (q.busy || q.quiet ? q : { ...q, quiet: true })); return; }
+    setQueue((q) => (q.busy === busy && !q.quiet && q.now?.seq === now?.seq ? q : { busy, quiet: false, now: busy ? now : null }));
   }, []);
 
   const busy = queue.busy || behind;

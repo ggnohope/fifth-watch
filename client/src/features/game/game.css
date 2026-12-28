@@ -38,7 +38,8 @@
 .sheet-buttons { padding: 8px 16px 12px; gap: 8px; }
 .sheet-buttons .btn { flex: 1 1 140px; padding: 8px 10px; }
 .sheet-buttons p { margin: 0; }
-.sent { margin: 0 auto; padding: 8px 18px; width: fit-content; border-radius: 99px; background: var(--glass); }
+/* It comes a little late: whoever answers last has nobody to wait for, and would see it flash. */
+.sent { margin: 0 auto; padding: 8px 18px; width: fit-content; border-radius: 99px; background: var(--glass); animation: rise .3s ease-out .45s backwards; }
 
 .pick-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
 .pick-card { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 11px; align-items: center; padding: 8px; border: 2px solid transparent; border-radius: 11px; background: #ffffff12; text-align: left; line-height: 1.35; transition: background .15s, border-color .15s; }

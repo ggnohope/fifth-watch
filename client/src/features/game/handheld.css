@@ -21,8 +21,8 @@
 .handheld .watches svg { width: 14px; height: 14px; } .handheld .watches .now svg { width: 23px; height: 23px; }
 .handheld .caption { min-height: 32px; padding: 3px 4px 3px 13px; font-size: 14.5px; }
 .handheld .caption p { padding-right: 9px; line-height: 1.35; }
-/* The question itself says what is asked. */
-.handheld.asked .caption { display: none; }
+/* The question itself says what is asked; once answered, the old one must not come up here until the server replies. */
+.handheld:is(.asked, .answered) .caption { display: none; }
 .handheld .recap { padding: 5px 12px; font-size: 13px; line-height: 1.4; background: #0b0d12b8; }
 .handheld .recap li:nth-last-child(n + 3) { display: none; }
 .handheld .secret-note { gap: 9px; padding: 4px 13px 4px 7px; border-radius: 10px; font-size: 14.5px; line-height: 1.25; }
